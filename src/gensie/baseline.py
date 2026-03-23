@@ -4,6 +4,7 @@ from typing import Any, Dict
 from openai import OpenAI
 from gensie.agent import GenSIEAgent, Participant, ParticipantInfo, PipelineInfo
 from gensie.task import Task
+from gensie.self_correcting_agent import SelfCorrectingAgent
 
 
 class BasicAgent(GenSIEAgent):
@@ -30,7 +31,10 @@ class BasicAgent(GenSIEAgent):
         response = self.client.chat.completions.create(
             model=model,
             messages=[
-                {"role": "system", "content": "You are a precise data extraction agent."},
+                {
+                    "role": "system",
+                    "content": "You are a precise data extraction agent.",
+                },
                 {"role": "user", "content": prompt},
             ],
             response_format={
@@ -62,7 +66,7 @@ class OfficialParticipant(Participant):
         # Default pipeline using the reference BasicAgent
         self.pipelines = {
             "baseline": BasicAgent(),
-            # "pipeline2": MyCustomAgent(arg1, arg2...),
+            "self_correcting": SelfCorrectingAgent(max_retries=3),
             # "pipeline3": AnotherAgent(...),
         }
 
@@ -73,11 +77,13 @@ class OfficialParticipant(Participant):
             pipelines=[
                 PipelineInfo(
                     name="baseline",
-                    description="Standard OpenAI agent using structured outputs."
+                    description="Standard OpenAI agent using structured outputs.",
                 ),
-                # Add descriptions for your other pipelines here:
-                # PipelineInfo(name="pipeline2", description="My advanced RAG agent"),
-            ]
+                PipelineInfo(
+                    name="self_correcting",
+                    description="Agent with self-correction that retries on invalid JSON.",
+                ),
+            ],
         )
 
     def get_agent(self, pipeline_name: str) -> GenSIEAgent:
