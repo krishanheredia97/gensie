@@ -2,9 +2,13 @@ import os
 import json
 from typing import Any, Dict
 from openai import OpenAI
+from dotenv import load_dotenv
 from gensie.agent import GenSIEAgent, Participant, ParticipantInfo, PipelineInfo
 from gensie.task import Task
 from gensie.self_correcting_agent import SelfCorrectingAgent
+
+# Load environment variables from .env file
+load_dotenv()
 
 
 class BasicAgent(GenSIEAgent):

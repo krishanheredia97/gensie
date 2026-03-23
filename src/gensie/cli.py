@@ -18,7 +18,9 @@ console = Console()
 @app.command()
 def serve(host: str = "0.0.0.0", port: int = 8000):
     """Starts the FastAPI server for the agent."""
-    console.print(f"[bold green]Starting GenSIE Agent Server on {host}:{port}...[/bold green]")
+    console.print(
+        f"[bold green]Starting GenSIE Agent Server on {host}:{port}...[/bold green]"
+    )
     uvicorn.run("gensie.server:app", host=host, port=port, reload=True)
 
 
@@ -28,8 +30,15 @@ def eval(
     url: str = typer.Option("http://localhost:8000", help="Agent service URL"),
     pipeline: str = typer.Option("baseline", help="Name of the pipeline to evaluate"),
     model: str = typer.Option(..., help="The exact model name to use for inference"),
-    limit: Optional[int] = typer.Option(None, help="Limit the number of tasks to evaluate"),
-    output: Optional[Path] = typer.Option(None, help="Path to save the JSON evaluation report"),
+    limit: Optional[int] = typer.Option(
+        None, help="Limit the number of tasks to evaluate"
+    ),
+    output: Optional[Path] = typer.Option(
+        None, help="Path to save the JSON evaluation report"
+    ),
+    verbose: bool = typer.Option(
+        False, "--verbose", "-v", help="Show detailed output for each task"
+    ),
 ):
     """Evaluates the agent against a local dataset and generates a report."""
     evaluator = Evaluator()
@@ -75,6 +84,7 @@ def eval(
         # 2. Process Tasks
         for file_path in track(json_files, description="Processing tasks..."):
             task = None
+            system_output = None
             try:
                 task = Task.load(file_path)
                 # Call agent
@@ -86,7 +96,7 @@ def eval(
 
                 # Score
                 tps = evaluator.score_instance(
-                    task.output, system_output, task.target_schema
+                    task.output or {}, system_output or {}, task.target_schema
                 )
                 g_count = len(flatten_json(task.output))
                 s_count = len(flatten_json(system_output))
@@ -98,7 +108,9 @@ def eval(
                 tps = 0.0
                 s_count = 0
                 g_count = len(flatten_json(task.output)) if task else 0
-                console.print(f"[bold red]Error processing {file_path.name}:[/bold red] {e}")
+                console.print(
+                    f"[bold red]Error processing {file_path.name}:[/bold red] {e}"
+                )
 
             tps_list.append(tps)
             gold_counts.append(g_count)
@@ -106,16 +118,43 @@ def eval(
 
             if task:
                 results_table.add_row(
-                    task.id, f"{tps:.2f}", str(g_count), str(s_count), 
-                    f"[green]{status}[/green]" if status == "PASS" else f"[red]{status}[/red]"
+                    task.id,
+                    f"{tps:.2f}",
+                    str(g_count),
+                    str(s_count),
+                    f"[green]{status}[/green]"
+                    if status == "PASS"
+                    else f"[red]{status}[/red]",
                 )
-                individual_results.append({
+                result_entry = {
                     "task_id": task.id,
                     "tps": tps,
                     "gold_keys": g_count,
                     "system_keys": s_count,
-                    "status": status
-                })
+                    "status": status,
+                }
+                # Include system output in verbose mode or if it looks like an error
+                if verbose or (
+                    system_output
+                    and (s_count <= 1 or "error" in str(system_output).lower())
+                ):
+                    result_entry["system_output"] = system_output
+                    result_entry["gold_output"] = task.output
+                individual_results.append(result_entry)
+
+                # Print verbose info immediately if verbose mode
+                if verbose and system_output:
+                    console.print(f"\n[bold cyan]Task: {task.id}[/bold cyan]")
+                    console.print("[bold green]System Output:[/bold green]")
+                    console.print(
+                        json.dumps(system_output, indent=2, ensure_ascii=False)
+                    )
+                    if tps < g_count:
+                        console.print("[bold yellow]Gold Output:[/bold yellow]")
+                        console.print(
+                            json.dumps(task.output, indent=2, ensure_ascii=False)
+                        )
+                    console.print("-" * 80)
 
     # 3. Calculate final metrics
     metrics = evaluator.calculate_metrics(tps_list, gold_counts, system_counts)
@@ -135,10 +174,10 @@ def eval(
             "config": {
                 "model": model,
                 "pipeline": pipeline,
-                "data_source": str(data.absolute())
+                "data_source": str(data.absolute()),
             },
             "metrics": metrics,
-            "tasks": individual_results
+            "tasks": individual_results,
         }
         with open(output, "w", encoding="utf-8") as f:
             json.dump(report, f, indent=2, ensure_ascii=False)
@@ -150,7 +189,9 @@ def leaderboard(
     results_dir: Path = typer.Argument(
         Path("results"), help="Directory containing evaluation JSON reports"
     ),
-    plain: bool = typer.Option(False, "--plain", help="Output in plain Markdown format"),
+    plain: bool = typer.Option(
+        False, "--plain", help="Output in plain Markdown format"
+    ),
 ):
     """
     Aggregates evaluation reports and displays a leaderboard.
@@ -236,6 +277,72 @@ def leaderboard(
                     table.add_row(str(i), e["team"], e["pipeline"], f"{e['f1']:.4f}")
                 console.print(table)
             console.print("\n")
+
+
+@app.command()
+def test(
+    task_file: Path = typer.Argument(..., help="Path to a single task JSON file"),
+    url: str = typer.Option("http://localhost:8000", help="Agent service URL"),
+    pipeline: str = typer.Option("baseline", help="Name of the pipeline to use"),
+    model: str = typer.Option(..., help="The model name to use for inference"),
+):
+    """Test a single task with full debug output."""
+    console.print(f"[bold green]Testing single task: {task_file}[/bold green]")
+
+    try:
+        task = Task.load(task_file)
+    except Exception as e:
+        console.print(f"[bold red]Error loading task file: {e}[/bold red]")
+        raise typer.Exit(1)
+
+    console.print(f"\n[bold cyan]Task ID:[/bold cyan] {task.id}")
+    console.print(f"[bold cyan]Instruction:[/bold cyan] {task.instruction}")
+    console.print(f"[bold cyan]Schema:[/bold cyan]")
+    console.print(json.dumps(task.target_schema, indent=2, ensure_ascii=False))
+    console.print(f"\n[bold cyan]Input Text:[/bold cyan]")
+    console.print(
+        task.input_text[:500] + "..." if len(task.input_text) > 500 else task.input_text
+    )
+
+    params = {"pipeline": pipeline, "model": model}
+
+    with httpx.Client(timeout=60.0) as client:
+        console.print(f"\n[bold green]Sending request to {url}/run...[/bold green]")
+        try:
+            resp = client.post(
+                f"{url}/run", json=task.model_dump(mode="json"), params=params
+            )
+            resp.raise_for_status()
+            system_output = resp.json()
+
+            console.print(f"\n[bold green]System Output:[/bold green]")
+            console.print(json.dumps(system_output, indent=2, ensure_ascii=False))
+
+            # Compare with gold
+            if task.output:
+                console.print(f"\n[bold yellow]Gold Output:[/bold yellow]")
+                console.print(json.dumps(task.output, indent=2, ensure_ascii=False))
+
+                # Calculate score
+                evaluator = Evaluator()
+                tps = evaluator.score_instance(
+                    task.output, system_output, task.target_schema
+                )
+                g_count = len(flatten_json(task.output))
+                s_count = len(flatten_json(system_output))
+
+                console.print(f"\n[bold magenta]Scoring:[/bold magenta]")
+                console.print(f"  Gold Keys: {g_count}")
+                console.print(f"  System Keys: {s_count}")
+                console.print(f"  True Positive Score: {tps:.2f}")
+            else:
+                console.print(
+                    "\n[yellow]No gold output available for comparison[/yellow]"
+                )
+
+        except Exception as e:
+            console.print(f"[bold red]Error:[/bold red] {e}")
+            raise typer.Exit(1)
 
 
 if __name__ == "__main__":

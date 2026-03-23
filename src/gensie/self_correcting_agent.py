@@ -1,7 +1,9 @@
 import os
 import json
-from typing import Any, Dict
+import re
+from typing import Any, Dict, List
 from openai import OpenAI
+from openai.types.chat import ChatCompletionMessageParam
 from gensie.agent import GenSIEAgent
 from gensie.task import Task
 
@@ -9,13 +11,27 @@ from gensie.task import Task
 class SelfCorrectingAgent(GenSIEAgent):
     """
     Agent with self-correction capability that retries on invalid JSON.
-    If the model returns invalid JSON, it feeds the error back and asks for a fix.
+    Compatible with Ollama and other OpenAI-compatible endpoints that don't support json_schema.
     """
 
     def __init__(self, max_retries: int = 3):
+        # Try to load from .env file if python-dotenv is available
+        try:
+            from dotenv import load_dotenv
+
+            load_dotenv()
+        except ImportError:
+            pass
+
+        base_url = os.getenv("OPENAI_BASE_URL")
+        api_key = os.getenv("OPENAI_API_KEY", "ollama")
+
+        print(f"[SelfCorrectingAgent] Using base_url: {base_url}")
+        print(f"[SelfCorrectingAgent] Using api_key: {api_key[:10]}...")
+
         self.client = OpenAI(
-            base_url=os.getenv("OPENAI_BASE_URL"),
-            api_key=os.getenv("OPENAI_API_KEY", "sk-dummy"),
+            base_url=base_url,
+            api_key=api_key,
         )
         self.max_retries = max_retries
 
@@ -23,37 +39,44 @@ class SelfCorrectingAgent(GenSIEAgent):
         """
         Execute extraction with self-correction on JSON parse errors.
         """
-        # Initial prompt
-        messages = [
+        # Build prompt with explicit schema instruction
+        schema_json = json.dumps(task.target_schema, indent=2)
+        prompt = (
+            f"{task.instruction}\n\n"
+            f"You must extract information from the text and return it as a JSON object "
+            f"that strictly follows this schema:\n```json\n{schema_json}\n```\n\n"
+            f"Text to analyze:\n{task.input_text}\n\n"
+            f"Return ONLY the JSON object, nothing else. "
+            f"If a field's information is not in the text, use null."
+        )
+
+        messages: List[ChatCompletionMessageParam] = [
             {
                 "role": "system",
                 "content": "You are a precise information extraction agent. "
-                "Extract structured data from the provided text according to the schema. "
-                "Return only valid JSON that matches the schema exactly.",
+                "You extract structured data from text and return valid JSON only.",
             },
-            {"role": "user", "content": task.get_input_prompt()},
+            {"role": "user", "content": prompt},
         ]
+
+        content = ""
 
         for attempt in range(self.max_retries):
             try:
-                # Call the model with structured output
+                # Call the model WITHOUT json_schema (for Ollama compatibility)
                 response = self.client.chat.completions.create(
                     model=model,
                     messages=messages,
-                    response_format={
-                        "type": "json_schema",
-                        "json_schema": {
-                            "name": "extraction",
-                            "schema": task.target_schema,
-                            "strict": True,
-                        },
-                    },
+                    temperature=0.1,  # Low temperature for more deterministic output
                 )
 
-                content = response.choices[0].message.content
+                content = response.choices[0].message.content or ""
+
+                # Extract JSON from the response (handle markdown code blocks)
+                json_str = self._extract_json(content)
 
                 # Try to parse the JSON
-                result = json.loads(content)
+                result = json.loads(json_str)
                 return result
 
             except json.JSONDecodeError as e:
@@ -66,7 +89,8 @@ class SelfCorrectingAgent(GenSIEAgent):
                             "role": "user",
                             "content": f"Your previous response was not valid JSON. "
                             f"Error: {str(e)}. "
-                            f"Please provide a corrected response that is valid JSON.",
+                            f"Please provide a corrected response that is valid JSON. "
+                            f"Return ONLY the JSON object, with no additional text.",
                         }
                     )
                 else:
@@ -84,3 +108,22 @@ class SelfCorrectingAgent(GenSIEAgent):
                 }
 
         return {"error": "Unexpected error in retry loop"}
+
+    def _extract_json(self, text: str) -> str:
+        """
+        Extract JSON from text, handling markdown code blocks.
+        """
+        # Try to find JSON in markdown code blocks
+        patterns = [
+            r"```json\s*(.*?)\s*```",  # ```json ... ```
+            r"```\s*(.*?)\s*```",  # ``` ... ```
+            r"(\{.*\})",  # Raw JSON object
+        ]
+
+        for pattern in patterns:
+            matches = re.findall(pattern, text, re.DOTALL)
+            if matches:
+                return matches[-1].strip()
+
+        # If no pattern matched, return the original text
+        return text.strip()
