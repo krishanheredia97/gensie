@@ -13,7 +13,7 @@
   "agent": {
     "build": {
       "mode": "primary",
-      "prompt": "Every time you modify anything code-related in my codebase (e.g., adding a new feature, modifying existing files) I want you to run the following command before you finish 'npm run lint'. If there are any errors or warnings I want you to fix them and run the command again to verify that they are fixed (loop until fixed) Whenever the command returns no errors or warnings you may finish. Bear in mind this only applies for code files (for example, if all you added/modified were .md files then there's no need to run a lint check",
+      "prompt": "This is a python project that uses uv. I'm using Powershell so whenever you run commands, use this as well.",
       "tools": {
         "write": true,
         "edit": true,
