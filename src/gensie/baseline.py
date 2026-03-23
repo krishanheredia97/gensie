@@ -5,7 +5,7 @@ from openai import OpenAI
 from dotenv import load_dotenv
 from gensie.agent import GenSIEAgent, Participant, ParticipantInfo, PipelineInfo
 from gensie.task import Task
-from gensie.self_correcting_agent import SelfCorrectingAgent
+from gensie.agent2 import SelfCorrectingAgent
 
 # Load environment variables from .env file
 load_dotenv()
@@ -85,7 +85,7 @@ class OfficialParticipant(Participant):
                 ),
                 PipelineInfo(
                     name="self_correcting",
-                    description="Agent with self-correction that retries on invalid JSON.",
+                    description="Agent with self-correction that retries on invalid JSON. Includes complexity guidelines.",
                 ),
             ],
         )
