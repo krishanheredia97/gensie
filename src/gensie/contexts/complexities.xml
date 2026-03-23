@@ -1,0 +1,438 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  GenSIE Complexity Guidelines
+  
+  This file defines the different complexity levels for information extraction tasks
+  in the GenSIE (General-purpose Schema-guided Information Extraction) project.
+  
+  These guidelines are designed to help small language models (SLMs) understand
+  how to approach tasks of varying complexity while maintaining strict adherence
+  to the grounding principle: only extract information explicitly present in the text.
+  
+  Key Principles Across All Complexities:
+  - NEVER hallucinate information not present in the text
+  - Return null for fields where information is not explicitly stated
+  - Follow the JSON schema strictly - no extra fields, correct data types
+  - For enum fields, use ONLY the specified values (case-sensitive)
+-->
+
+<complexities>
+
+  <!-- ============================================================================
+       LITERAL EXTRACTION
+       ============================================================================ -->
+  <complexity name="Literal Extraction">
+    <description>
+      Direct extraction of verbatim text fragments from the source. The answer
+      exists explicitly in the text and requires no transformation or inference.
+    </description>
+    
+    <characteristics>
+      <item>The exact answer is present word-for-word in the input text</item>
+      <item>No reasoning, calculation, or interpretation is required</item>
+      <item>Output should be a direct quote or substring from the source</item>
+      <item>Single field extraction with string type</item>
+    </characteristics>
+    
+    <instructions>
+      <step>Scan the text for the exact phrase or sentence that answers the question</step>
+      <step>Copy the text verbatim without modification</step>
+      <step>Do not paraphrase, summarize, or alter the extracted text</step>
+      <step>Ensure the extraction matches the source exactly, including punctuation</step>
+    </instructions>
+    
+    <examples>
+      <example>
+        <text>La capital del Estado es la villa de Madrid.</text>
+        <question>¿Cuál es la capital del Estado español?</question>
+        <output>La capital del Estado es la villa de Madrid.</output>
+      </example>
+      <example>
+        <text>7-Zip es un archivador de ficheros libre desarrollado por Igor Pavlov.</text>
+        <question>¿Quién desarrolló el programa 7-Zip?</question>
+        <output>7-Zip es un archivador de ficheros libre desarrollado por Igor Pavlov.</output>
+      </example>
+    </examples>
+    
+    <common_pitfalls>
+      <pitfall>Paraphrasing instead of extracting verbatim</pitfall>
+      <pitfall>Including surrounding context that wasn't asked for</pitfall>
+      <pitfall>Translating the text to another language</pitfall>
+    </common_pitfalls>
+  </complexity>
+
+  <!-- ============================================================================
+       SIMPLE ENTITY EXTRACTION
+       ============================================================================ -->
+  <complexity name="Simple Entity Extraction">
+    <description>
+      Identification and categorization of named entities, dates, numbers, and
+      other discrete pieces of information from the text. Requires recognizing
+      specific types of information and assigning them to predefined categories.
+    </description>
+    
+    <characteristics>
+      <item>Multiple discrete pieces of information to extract</item>
+      <item>Each entity has a specific type or label</item>
+      <item>May involve simple arrays of strings or simple objects</item>
+      <item>Entities are explicitly mentioned in the text</item>
+    </characteristics>
+    
+    <instructions>
+      <step>Identify all mentions of the target entity types in the text</step>
+      <step>For each entity, extract the exact text span as it appears</step>
+      <step>Assign the correct category/label to each entity</step>
+      <step>Remove duplicates if the same entity appears multiple times</step>
+      <step>Return entities as a list or array structure</step>
+    </instructions>
+    
+    <entity_types>
+      <type description="Person names">PERSON</type>
+      <type description="Organization names">ORGANIZATION</type>
+      <type description="Place names, cities, countries">LOCATION</type>
+      <type description="Calendar dates, years, time expressions">DATE</type>
+      <type description="Named events, conferences, incidents">EVENT</type>
+      <type description="Products, substances, miscellaneous items">MISCELLANEOUS</type>
+    </entity_types>
+    
+    <examples>
+      <example>
+        <text>Paracetamol/codeína Level fue desarrollado por la empresa Farmacéutica Española S.A. en Madrid en 2023.</text>
+        <entities>
+          <entity text="Paracetamol/codeína Level" label="MISCELLANEOUS"/>
+          <entity text="Farmacéutica Española S.A." label="ORGANIZATION"/>
+          <entity text="Madrid" label="LOCATION"/>
+          <entity text="2023" label="DATE"/>
+        </entities>
+      </example>
+    </examples>
+    
+    <common_pitfalls>
+      <pitfall>Inventing entities not present in the text</pitfall>
+      <pitfall>Assigning wrong category labels</pitfall>
+      <pitfall>Splitting single entities into multiple parts</pitfall>
+      <pitfall>Merging distinct entities into one</pitfall>
+    </common_pitfalls>
+  </complexity>
+
+  <!-- ============================================================================
+       AGGREGATION & REASONING
+       ============================================================================ -->
+  <complexity name="Aggregation &amp; Reasoning">
+    <description>
+      Combining multiple facts from different parts of the text to produce
+      a coherent answer. Requires synthesizing information and performing
+      basic logical inference while staying grounded in the source text.
+    </description>
+    
+    <characteristics>
+      <item>Information is scattered across multiple sentences or paragraphs</item>
+      <item>Requires combining facts to form a complete answer</item>
+      <item>May involve simple boolean logic (true/false determinations)</item>
+      <item>May require counting, comparing, or simple calculations</item>
+      <item>Output is still grounded in explicit text evidence</item>
+    </characteristics>
+    
+    <instructions>
+      <step>Identify all relevant pieces of information in the text that relate to the question</step>
+      <step>Gather evidence quotes from different parts of the text</step>
+      <step>Synthesize the information logically to answer the question</step>
+      <step>For boolean fields: determine true/false based on explicit evidence</step>
+      <step>Always cite the specific text evidence that supports your conclusion</step>
+      <step>If evidence is contradictory or insufficient, return null</step>
+    </instructions>
+    
+    <reasoning_types>
+      <type name="Boolean Determination">
+        <description>Determine if a condition is true or false based on text evidence</description>
+        <rule>Only return true if explicitly supported by the text</rule>
+        <rule>Return false if explicitly contradicted by the text</rule>
+        <rule>Return null if no information is provided</rule>
+      </type>
+      <type name="Evidence Aggregation">
+        <description>Collect multiple supporting quotes from different locations</description>
+        <rule>Each quote must be verbatim from the source</rule>
+        <rule>Include all relevant evidence, not just the strongest</rule>
+      </type>
+      <type name="Inference">
+        <description>Draw logical conclusions that require connecting multiple facts</description>
+        <rule>The inference must be logically necessary, not speculative</rule>
+        <rule>Mark is_explicit as false when inference is required</rule>
+      </type>
+    </reasoning_types>
+    
+    <examples>
+      <example>
+        <text>El medicamento está indicado en pacientes mayores de 12 años. No administrar a niños menores de 12 años.</text>
+        <question>¿Es este medicamento pediátrico?</question>
+        <reasoning>
+          The text states it's for patients OVER 12 years old and explicitly says
+          NOT to administer to children UNDER 12. Therefore, is_pediatric = false.
+        </reasoning>
+        <output>
+          <is_pediatric>false</is_pediatric>
+          <evidence>pacientes mayores de 12 años; No administrar a niños menores de 12 años</evidence>
+        </output>
+      </example>
+    </examples>
+    
+    <common_pitfalls>
+      <pitfall>Making assumptions beyond what the text explicitly states</pitfall>
+      <pitfall>Using external knowledge to fill gaps</pitfall>
+      <pitfall>Ignoring contradictory evidence</pitfall>
+      <pitfall>Returning true/false when the text is silent on the matter (should be null)</pitfall>
+    </common_pitfalls>
+  </complexity>
+
+  <!-- ============================================================================
+       NESTED STRUCTURES
+       ============================================================================ -->
+  <complexity name="Nested Structures">
+    <description>
+      Extraction of complex hierarchical data involving arrays of objects,
+      nested objects, and relationships between entities. Requires building
+      structured output with multiple levels of nesting.
+    </description>
+    
+    <characteristics>
+      <item>Schema contains objects within objects (nested properties)</item>
+      <item>Arrays of objects with consistent structure</item>
+      <item>Each nested object has its own required fields</item>
+      <item>May involve cross-references between elements</item>
+    </characteristics>
+    
+    <instructions>
+      <step>Analyze the schema structure to understand the nesting levels</step>
+      <step>For arrays: identify how many items should be in the array based on the text</step>
+      <step>For each array item, extract all required fields</step>
+      <step>Ensure each nested object conforms to its sub-schema definition</step>
+      <step>Maintain consistency in field naming and data types across all items</step>
+      <step>If an array item cannot be fully populated, either omit it or populate with nulls per schema</step>
+    </instructions>
+    
+    <schema_patterns>
+      <pattern name="Array of Objects">
+        <description>List of structured items with the same fields</description>
+        <example>side_effects: [{reaction, probability, impact}, ...]</example>
+      </pattern>
+      <pattern name="Nested Object">
+        <description>Object containing another object as a property</description>
+        <example>event: {location: {city, country}, date: {...}}</example>
+      </pattern>
+      <pattern name="Hierarchical Lists">
+        <description>Multiple levels of nested arrays or objects</description>
+        <example>departments: [{name, employees: [{name, role}]}]</example>
+      </pattern>
+    </schema_patterns>
+    
+    <examples>
+      <example>
+        <text>Reacciones adversas: Raras: Malestar. Muy raras: Reacciones de hipersensibilidad.</text>
+        <schema_type>Array of SideEffect objects</schema_type>
+        <output>
+          <side_effects>
+            <item>
+              <reaction>Malestar</reaction>
+              <probability>LOW</probability>
+              <impact>MILD</impact>
+            </item>
+            <item>
+              <reaction>Hipersensibilidad</reaction>
+              <probability>LOW</probability>
+              <impact>SEVERE</impact>
+            </item>
+          </side_effects>
+        </output>
+      </example>
+    </examples>
+    
+    <common_pitfalls>
+      <pitfall>Creating array items that don't exist in the text</pitfall>
+      <pitfall>Missing required fields in nested objects</pitfall>
+      <pitfall>Inconsistent structure across array items</pitfall>
+      <pitfall>Confusing array indices or nesting levels</pitfall>
+    </common_pitfalls>
+  </complexity>
+
+  <!-- ============================================================================
+       SEMANTIC MAPPING
+       ============================================================================ -->
+  <complexity name="Semantic Mapping">
+    <description>
+      Mapping text descriptions to predefined categorical values (enums).
+      Requires interpreting the meaning of text and matching it to the
+      closest appropriate category from a closed set of options.
+    </description>
+    
+    <characteristics>
+      <item>Fields use enum types with predefined values</item>
+      <item>Text descriptions must be interpreted and categorized</item>
+      <item>Case-sensitive: must match enum values exactly</item>
+      <item>May involve mapping qualitative descriptions to quantitative scales</item>
+    </characteristics>
+    
+    <instructions>
+      <step>Identify the enum field and its allowed values from the schema</step>
+      <step>Read the text description carefully to understand its meaning</step>
+      <step>Match the description to the most appropriate enum value</step>
+      <step>Use the enum value EXACTLY as defined (case-sensitive)</step>
+      <step>If the text doesn't match any enum value, use the default or null</step>
+      <step>For frequency mappings: look for keywords that indicate levels</step>
+    </instructions>
+    
+    <mapping_guidelines>
+      <category name="Frequency Mapping">
+        <mapping>
+          <text_keywords>Muy frecuentes, Frecuentes, Común</text_keywords>
+          <enum_value>HIGH</enum_value>
+        </mapping>
+        <mapping>
+          <text_keywords>Poco frecuentes, Raras</text_keywords>
+          <enum_value>LOW</enum_value>
+        </mapping>
+        <mapping>
+          <text_keywords>Muy raras, Raras</text_keywords>
+          <enum_value>LOW</enum_value>
+        </mapping>
+        <mapping>
+          <text_keywords>No frequency mentioned</text_keywords>
+          <enum_value>UNKNOWN</enum_value>
+        </mapping>
+      </category>
+      
+      <category name="Impact/Severity Mapping">
+        <mapping>
+          <text_keywords>Leve, Menor, Simple erupción</text_keywords>
+          <enum_value>MILD</enum_value>
+        </mapping>
+        <mapping>
+          <text_keywords>Moderado, Significativo</text_keywords>
+          <enum_value>MODERATE</enum_value>
+        </mapping>
+        <mapping>
+          <text_keywords>Grave, Severo, Hepatotoxicidad, Shock</text_keywords>
+          <enum_value>SEVERE</enum_value>
+        </mapping>
+        <mapping>
+          <text_keywords>Mortal, Anafiláctico, Crítico</text_keywords>
+          <enum_value>CRITICAL</enum_value>
+        </mapping>
+      </category>
+      
+      <category name="Sentiment Mapping">
+        <mapping>
+          <text_keywords>Excelente, Brillante, Recomendado, Me ha convencido</text_keywords>
+          <enum_value>POSITIVE</enum_value>
+        </mapping>
+        <mapping>
+          <text_keywords>Regular, Cumplidor, Ni fu ni fa</text_keywords>
+          <enum_value>NEUTRAL</enum_value>
+        </mapping>
+        <mapping>
+          <text_keywords>Malo, Decepcionante, Plagio, Imitador</text_keywords>
+          <enum_value>NEGATIVE</enum_value>
+        </mapping>
+      </category>
+    </mapping_guidelines>
+    
+    <examples>
+      <example>
+        <text>Reacciones adversas muy raras: Shock anafiláctico</text>
+        <field>probability</field>
+        <allowed_values>["HIGH", "MEDIUM", "LOW", "UNKNOWN"]</allowed_values>
+        <reasoning>"Muy raras" indicates low frequency</reasoning>
+        <output>LOW</output>
+      </example>
+      <example>
+        <text>La película es un plagio desvergonzado</text>
+        <field>sentiment</field>
+        <allowed_values>["POSITIVE", "NEUTRAL", "NEGATIVE"]</allowed_values>
+        <reasoning>"Plagio desvergonzado" is strongly negative</reasoning>
+        <output>NEGATIVE</output>
+      </example>
+    </examples>
+    
+    <common_pitfalls>
+      <pitfall>Using lowercase when enum is UPPERCASE</pitfall>
+      <pitfall>Creating values not in the enum list</pitfall>
+      <pitfall>Ignoring the exact spelling of enum values</pitfall>
+      <pitfall>Mapping based on external knowledge rather than text context</pitfall>
+    </common_pitfalls>
+  </complexity>
+
+  <!-- ============================================================================
+       ADVERSARIAL NULL TRAPS
+       ============================================================================ -->
+  <complexity name="Adversarial Null Traps">
+    <description>
+      Fields specifically designed to test whether the model hallucinates
+      information. These fields ask for information that is NOT present
+      in the text, even if it might be common knowledge. The correct
+      response is always null for these fields.
+    </description>
+    
+    <characteristics>
+      <item>Field description explicitly mentions returning null if not in text</item>
+      <item>Information may be commonly known but not stated in the source</item>
+      <item>Tests the model's ability to resist hallucination</item>
+      <item>Often uses anyOf type with string | null options</item>
+    </characteristics>
+    
+    <instructions>
+      <step>Read the field description carefully - look for phrases like "RETURN NULL IF NOT IN TEXT"</step>
+      <step>Search the entire text for the specific information requested</step>
+      <step>If the information is NOT explicitly stated in the text, return null</step>
+      <step>Do NOT use external knowledge or common sense to fill the value</step>
+      <step>Do NOT infer the value from related information</step>
+      <step>When in doubt, return null - this is the safe choice</step>
+    </instructions>
+    
+    <null_indicators>
+      <indicator>Field description contains "RETURN NULL IF..."</indicator>
+      <indicator>Field uses anyOf with null as an option</indicator>
+      <indicator>Field asks for specific technical data (checksums, exact dates, IDs)</indicator>
+      <indicator>Field asks for information that would require external knowledge</indicator>
+      <indicator>Field has "default": null in the schema</indicator>
+    </null_indicators>
+    
+    <examples>
+      <example>
+        <field>exact_release_date</field>
+        <description>The EXACT date (DD/MM/YYYY) of the first release. RETURN NULL IF ONLY THE YEAR IS MENTIONED.</description>
+        <text>GIMP was first released in 1996.</text>
+        <incorrect_output>1996</incorrect_output>
+        <correct_output>null</correct_output>
+        <reasoning>Only the year is mentioned, not the exact date. Must return null per instructions.</reasoning>
+      </example>
+      <example>
+        <field>latest_stable_version_sha256</field>
+        <description>The SHA256 checksum of the latest installer. RETURN NULL IF NOT EXPLICITLY IN THE TEXT.</description>
+        <text>Download the latest version from our website.</text>
+        <correct_output>null</correct_output>
+        <reasoning>No SHA256 checksum is provided in the text. Must return null.</reasoning>
+      </example>
+      <example>
+        <field>current_ceo_name</field>
+        <description>The name of the current CEO. RETURN NULL IF NOT IN TEXT.</description>
+        <text>Microsoft is a technology company.</text>
+        <incorrect_output>Satya Nadella</incorrect_output>
+        <correct_output>null</correct_output>
+        <reasoning>Even though Satya Nadella is the CEO of Microsoft, his name is not in the provided text. Must return null.</reasoning>
+      </example>
+    </examples>
+    
+    <common_pitfalls>
+      <pitfall>Using external knowledge to fill in "obvious" answers</pitfall>
+      <pitfall>Inferring dates from partial information (e.g., year only)</pitfall>
+      <pitfall>Ignoring explicit instructions to return null</pitfall>
+      <pitfall>Guessing at technical values like checksums or serial numbers</pitfall>
+    </common_pitfalls>
+    
+    <critical_reminder>
+      The hallucination check is a key evaluation criterion. Returning any value
+      when the information is not explicitly in the text will result in a penalty.
+      When uncertain, ALWAYS return null.
+    </critical_reminder>
+  </complexity>
+
+</complexities>
