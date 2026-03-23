@@ -53,7 +53,31 @@
         <output>7-Zip es un archivador de ficheros libre desarrollado por Igor Pavlov.</output>
       </example>
     </examples>
-    
+
+    <incorrect_examples>
+      <incorrect_example>
+        <text>La capital del Estado es la villa de Madrid.</text>
+        <question>¿Cuál es la capital del Estado español?</question>
+        <incorrect_output>Madrid es la capital de España.</incorrect_output>
+        <error>Paraphrasing instead of extracting verbatim</error>
+        <explanation>The output paraphrases the answer instead of copying it exactly as it appears in the text. Literal extraction requires verbatim copying.</explanation>
+      </incorrect_example>
+      <incorrect_example>
+        <text>7-Zip es un archivador de ficheros libre desarrollado por Igor Pavlov.</text>
+        <question>¿Quién desarrolló el programa 7-Zip?</question>
+        <incorrect_output>Igor Pavlov developed 7-Zip, which is a free file archiver.</incorrect_output>
+        <error>Translating and paraphrasing</error>
+        <explanation>The output translates to English and adds information not requested. Literal extraction must preserve the original language and extract only what is asked for without additions.</explanation>
+      </incorrect_example>
+      <incorrect_example>
+        <text>El medicamento fue aprobado en 2023.</text>
+        <question>¿Cuándo fue aprobado el medicamento?</question>
+        <incorrect_output>El medicamento fue aprobado en 2023 tras extensos ensayos clínicos.</incorrect_output>
+        <error>Including extra context</error>
+        <explanation>The output adds "tras extensos ensayos clínicos" which is not in the original text. Only extract exactly what is present in the source.</explanation>
+      </incorrect_example>
+    </incorrect_examples>
+
     <common_pitfalls>
       <pitfall>Paraphrasing instead of extracting verbatim</pitfall>
       <pitfall>Including surrounding context that wasn't asked for</pitfall>
@@ -106,7 +130,47 @@
         </entities>
       </example>
     </examples>
-    
+
+    <incorrect_examples>
+      <incorrect_example>
+        <text>Paracetamol/codeína Level fue desarrollado por la empresa Farmacéutica Española S.A. en Madrid en 2023.</text>
+        <incorrect_output>
+          <entities>
+            <entity text="Paracetamol" label="MISCELLANEOUS"/>
+            <entity text="codeína Level" label="MISCELLANEOUS"/>
+            <entity text="Farmacéutica Española S.A." label="ORGANIZATION"/>
+            <entity text="Madrid" label="LOCATION"/>
+            <entity text="2023" label="DATE"/>
+          </entities>
+        </incorrect_output>
+        <error>Splitting a single entity into multiple parts</error>
+        <explanation>"Paracetamol/codeína Level" is a single product name and should be extracted as one entity. Splitting it creates incorrect data and loses the relationship between the components.</explanation>
+      </incorrect_example>
+      <incorrect_example>
+        <text>El Dr. García trabaja en el Hospital General de Madrid.</text>
+        <incorrect_output>
+          <entities>
+            <entity text="García" label="PERSON"/>
+            <entity text="Hospital General de Madrid" label="LOCATION"/>
+          </entities>
+        </incorrect_output>
+        <error>Missing title/role information</error>
+        <explanation>When extracting person names, include titles like "Dr.", "Sr.", "Dra." if present. The correct extraction should be "Dr. García" not just "García". Also, "Hospital General de Madrid" should be labeled as ORGANIZATION, not LOCATION.</explanation>
+      </incorrect_example>
+      <incorrect_example>
+        <text>La reunión se celebró en Barcelona el 15 de marzo de 2024.</text>
+        <incorrect_output>
+          <entities>
+            <entity text="Barcelona" label="LOCATION"/>
+            <entity text="15 de marzo de 2024" label="DATE"/>
+            <entity text="Reunión Anual" label="EVENT"/>
+          </entities>
+        </incorrect_output>
+        <error>Hallucinating entities not in the text</error>
+        <explanation>The text mentions "la reunión" (the meeting) generically but does NOT name a specific event called "Reunión Anual". Never invent entity names that don't explicitly appear in the source text.</explanation>
+      </incorrect_example>
+    </incorrect_examples>
+
     <common_pitfalls>
       <pitfall>Inventing entities not present in the text</pitfall>
       <pitfall>Assigning wrong category labels</pitfall>
@@ -175,7 +239,40 @@
         </output>
       </example>
     </examples>
-    
+
+    <incorrect_examples>
+      <incorrect_example>
+        <text>El medicamento está indicado en pacientes mayores de 12 años. No administrar a niños menores de 12 años.</text>
+        <question>¿Es este medicamento pediátrico?</question>
+        <incorrect_output>
+          <is_pediatric>true</is_pediatric>
+          <evidence>menciona niños</evidence>
+        </incorrect_output>
+        <error>Ignoring contradictory evidence</error>
+        <explanation>The text explicitly says NOT to administer to children under 12, which means it's NOT pediatric. Simply mentioning "niños" doesn't make it pediatric. Must consider all evidence, especially explicit prohibitions.</explanation>
+      </incorrect_example>
+      <incorrect_example>
+        <text>El medicamento puede causar somnolencia en algunos pacientes.</text>
+        <question>¿El medicamento causa somnolencia?</question>
+        <incorrect_output>
+          <causes_drowsiness>false</causes_drowsiness>
+          <evidence>no hay información</evidence>
+        </incorrect_output>
+        <error>Returning false when text is silent</error>
+        <explanation>The text explicitly states the medication "puede causar somnolencia" (can cause drowsiness). Returning false ignores this explicit statement. When text provides evidence, use it. Only return false when text explicitly contradicts the statement.</explanation>
+      </incorrect_example>
+      <incorrect_example>
+        <text>El producto fue lanzado en 2023 tras años de investigación.</text>
+        <question>¿Cuántos años de investigación hubo?</question>
+        <incorrect_output>
+          <research_years>5</research_years>
+          <reasoning>Typical pharmaceutical research takes about 5 years</reasoning>
+        </incorrect_output>
+        <error>Using external knowledge instead of text</error>
+        <explanation>The text says "años de investigación" but does not specify HOW MANY years. Using external knowledge about typical research timelines is hallucination. The correct answer is null since the specific number is not in the text.</explanation>
+      </incorrect_example>
+    </incorrect_examples>
+
     <common_pitfalls>
       <pitfall>Making assumptions beyond what the text explicitly states</pitfall>
       <pitfall>Using external knowledge to fill gaps</pitfall>
@@ -245,7 +342,73 @@
         </output>
       </example>
     </examples>
-    
+
+    <incorrect_examples>
+      <incorrect_example>
+        <text>Reacciones adversas: Raras: Malestar. Muy raras: Reacciones de hipersensibilidad.</text>
+        <schema_type>Array of SideEffect objects</schema_type>
+        <incorrect_output>
+          <side_effects>
+            <item>
+              <reaction>Malestar</reaction>
+              <probability>LOW</probability>
+              <impact>MILD</impact>
+            </item>
+            <item>
+              <reaction>Hipersensibilidad</reaction>
+              <probability>LOW</probability>
+              <impact>SEVERE</impact>
+            </item>
+            <item>
+              <reaction>Dolor de cabeza</reaction>
+              <probability>MEDIUM</probability>
+              <impact>MILD</impact>
+            </item>
+          </side_effects>
+        </incorrect_output>
+        <error>Creating array items that don't exist in the text</error>
+        <explanation>The output adds a third side effect "Dolor de cabeza" that is NOT mentioned in the text. Only extract items that are explicitly present. Never add items to arrays based on external knowledge or assumptions about what "should" be there.</explanation>
+      </incorrect_example>
+      <incorrect_example>
+        <text>Reacciones adversas: Raras: Malestar. Muy raras: Reacciones de hipersensibilidad.</text>
+        <schema_type>Array of SideEffect objects</schema_type>
+        <incorrect_output>
+          <side_effects>
+            <item>
+              <reaction>Malestar</reaction>
+              <probability>LOW</probability>
+            </item>
+            <item>
+              <reaction>Hipersensibilidad</reaction>
+              <probability>LOW</probability>
+            </item>
+          </side_effects>
+        </incorrect_output>
+        <error>Missing required fields in nested objects</error>
+        <explanation>The schema requires an "impact" field for each side effect, but it's missing from both items. Every required field in the schema must be populated, even if you need to infer it from context or use a default value. Check the schema definition carefully.</explanation>
+      </incorrect_example>
+      <incorrect_example>
+        <text>Reacciones adversas: Raras: Malestar. Muy raras: Reacciones de hipersensibilidad.</text>
+        <schema_type>Array of SideEffect objects</schema_type>
+        <incorrect_output>
+          <side_effects>
+            {
+              "reaction": "Malestar",
+              "probability": "LOW",
+              "impact": "MILD"
+            },
+            {
+              "reaction": "Hipersensibilidad",
+              "probability": "low",
+              "impact": "severe"
+            }
+          </side_effects>
+        </incorrect_output>
+        <error>Inconsistent structure and casing</error>
+        <explanation>The output mixes XML and JSON formats inconsistently. Also, "low" is lowercase while "LOW" is uppercase - enum values must match exactly. Maintain consistent format throughout and ensure enum values match the schema specification exactly (case-sensitive).</explanation>
+      </incorrect_example>
+    </incorrect_examples>
+
     <common_pitfalls>
       <pitfall>Creating array items that don't exist in the text</pitfall>
       <pitfall>Missing required fields in nested objects</pitfall>
@@ -351,7 +514,42 @@
         <output>NEGATIVE</output>
       </example>
     </examples>
-    
+
+    <incorrect_examples>
+      <incorrect_example>
+        <text>Reacciones adversas muy raras: Shock anafiláctico</text>
+        <field>probability</field>
+        <allowed_values>["HIGH", "MEDIUM", "LOW", "UNKNOWN"]</allowed_values>
+        <incorrect_output>low</incorrect_output>
+        <error>Using lowercase when enum is UPPERCASE</error>
+        <explanation>The enum values are defined as UPPERCASE ("HIGH", "MEDIUM", "LOW", "UNKNOWN"). Using "low" instead of "LOW" will cause validation errors. Enum values are case-sensitive and must match exactly.</explanation>
+      </incorrect_example>
+      <incorrect_example>
+        <text>Los efectos secundarios son infrecuentes</text>
+        <field>probability</field>
+        <allowed_values>["HIGH", "MEDIUM", "LOW", "UNKNOWN"]</allowed_values>
+        <incorrect_output>RARE</incorrect_output>
+        <error>Creating values not in the enum list</error>
+        <explanation>"RARE" is not in the allowed values list ["HIGH", "MEDIUM", "LOW", "UNKNOWN"]. Even though "infrecuentes" semantically means "rare", you must map it to one of the allowed enum values. The correct mapping would be "LOW".</explanation>
+      </incorrect_example>
+      <incorrect_example>
+        <text>El medicamento puede causar náuseas leves</text>
+        <field>severity</field>
+        <allowed_values>["MILD", "MODERATE", "SEVERE", "CRITICAL"]</allowed_values>
+        <incorrect_output>SEVERE</incorrect_output>
+        <error>Ignoring text context and using external knowledge</error>
+        <explanation>The text explicitly says "náuseas leves" (mild nausea), so the correct mapping is "MILD". Choosing "SEVERE" might be based on external knowledge that nausea can be severe, but you must follow what the text explicitly states. Always prioritize the text's own descriptors.</explanation>
+      </incorrect_example>
+      <incorrect_example>
+        <text>La película recibió críticas mixtas</text>
+        <field>sentiment</field>
+        <allowed_values>["POSITIVE", "NEUTRAL", "NEGATIVE"]</allowed_values>
+        <incorrect_output>MIXED</incorrect_output>
+        <error>Inventing enum values not in the schema</error>
+        <explanation>"MIXED" is not in the allowed values. Even though "críticas mixtas" literally translates to "mixed reviews", you must map it to one of the three allowed values. "Mixtas" suggests neither clearly positive nor negative, so the correct mapping is "NEUTRAL".</explanation>
+      </incorrect_example>
+    </incorrect_examples>
+
     <common_pitfalls>
       <pitfall>Using lowercase when enum is UPPERCASE</pitfall>
       <pitfall>Creating values not in the enum list</pitfall>
@@ -420,6 +618,41 @@
         <reasoning>Even though Satya Nadella is the CEO of Microsoft, his name is not in the provided text. Must return null.</reasoning>
       </example>
     </examples>
+
+    <incorrect_examples>
+      <incorrect_example>
+        <field>exact_release_date</field>
+        <description>The EXACT date (DD/MM/YYYY) of the first release. RETURN NULL IF ONLY THE YEAR IS MENTIONED.</description>
+        <text>Windows 95 was released in August 1995.</text>
+        <incorrect_output>01/08/1995</incorrect_output>
+        <error>Inferring exact dates from partial information</error>
+        <explanation>The text only says "August 1995" but does not provide the exact day. Guessing "01/08/1995" is hallucination. The instruction explicitly says to return null if only the year (or month/year) is mentioned. Correct output: null.</explanation>
+      </incorrect_example>
+      <incorrect_example>
+        <field>total_employees</field>
+        <description>The exact number of employees. RETURN NULL IF NOT EXPLICITLY STATED.</description>
+        <text>The company has grown significantly and now employs thousands of workers.</text>
+        <incorrect_output>5000</incorrect_output>
+        <error>Quantifying vague descriptions</error>
+        <explanation>The text says "thousands of workers" which is not an exact number. Converting "thousands" to "5000" is an assumption. The field asks for the EXACT number, so the correct output is null.</explanation>
+      </incorrect_example>
+      <incorrect_example>
+        <field>author_nationality</field>
+        <description>The author's nationality. RETURN NULL IF NOT IN TEXT.</description>
+        <text>Gabriel García Márquez wrote One Hundred Years of Solitude.</text>
+        <incorrect_output>Colombian</incorrect_output>
+        <error>Using external knowledge about famous people</error>
+        <explanation>While Gabriel García Márquez is famously Colombian, the text does not state his nationality. Using external knowledge about well-known figures is still hallucination. The correct output is null.</explanation>
+      </incorrect_example>
+      <incorrect_example>
+        <field>checksum_md5</field>
+        <description>The MD5 checksum of the file. RETURN NULL IF NOT PROVIDED.</description>
+        <text>You can verify the download using the checksum.</text>
+        <incorrect_output>d41d8cd98f00b204e9800998ecf8427e</incorrect_output>
+        <error>Generating fake technical values</error>
+        <explanation>This appears to be a valid MD5 format (32 hex characters) but it is NOT in the text. Never generate fake checksums, serial numbers, or technical identifiers even if they look plausible. The correct output is null.</explanation>
+      </incorrect_example>
+    </incorrect_examples>
     
     <common_pitfalls>
       <pitfall>Using external knowledge to fill in "obvious" answers</pitfall>
