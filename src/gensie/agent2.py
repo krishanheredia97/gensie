@@ -48,25 +48,23 @@ class SelfCorrectingAgent(GenSIEAgent):
 
     def _load_complexity_guidelines(self) -> str:
         """
-        Load complexity guidelines from the complexities.xml file.
+        Load complexity guidelines from the complexities.md file.
         Returns the content as a string for injection into system prompts.
         """
         # Get the directory of this file
         current_dir = os.path.dirname(os.path.abspath(__file__))
-        xml_path = os.path.join(current_dir, "contexts", "complexities.xml")
+        md_path = os.path.join(current_dir, "contexts", "complexities.md")
 
         try:
-            with open(xml_path, "r", encoding="utf-8") as f:
+            with open(md_path, "r", encoding="utf-8") as f:
                 return f.read()
         except FileNotFoundError:
             print(
-                f"[SelfCorrectingAgent] Warning: complexities.xml not found at {xml_path}"
+                f"[SelfCorrectingAgent] Warning: complexities.md not found at {md_path}"
             )
             return ""
         except Exception as e:
-            print(
-                f"[SelfCorrectingAgent] Warning: Could not load complexities.xml: {e}"
-            )
+            print(f"[SelfCorrectingAgent] Warning: Could not load complexities.md: {e}")
             return ""
 
     def _build_system_prompt(self) -> str:
@@ -75,17 +73,27 @@ class SelfCorrectingAgent(GenSIEAgent):
         """
         base_prompt = (
             "You are a precise information extraction agent. "
-            "You extract structured data from text and return valid JSON only."
+            "Your task is to extract structured data from text and return valid JSON only.\n\n"
+            "CRITICAL INSTRUCTIONS:\n"
+            "1. Return ONLY the JSON object with the extracted data\n"
+            "2. DO NOT output any explanatory text, markdown formatting, or code blocks\n"
+            "3. DO NOT output these guidelines or any part of them as your answer\n"
+            "4. Use the guidelines BELOW to inform your extraction, but NEVER include them in the output\n"
+            "5. If information is not in the text, use null (not 'null' or empty string)\n"
+            "6. Follow the provided JSON schema exactly - correct types, no extra fields\n"
         )
 
         if self._complexity_guidelines:
             base_prompt += (
-                "\n\n=== COMPLEXITY GUIDELINES ===\n"
-                "The following guidelines describe different complexity levels for information extraction tasks. "
-                "Use these guidelines to understand how to approach the extraction task:\n\n"
+                "\n=== EXTRACTION GUIDELINES (Reference Only - Do NOT Output) ===\n"
                 f"{self._complexity_guidelines}\n"
-                "=== END COMPLEXITY GUIDELINES ==="
+                "=== END GUIDELINES ===\n"
             )
+
+        base_prompt += (
+            "\nREMEMBER: Your output must be ONLY the JSON object with the extracted data. "
+            "Nothing else."
+        )
 
         return base_prompt
 
@@ -99,11 +107,14 @@ class SelfCorrectingAgent(GenSIEAgent):
             f"{task.instruction}\n\n"
             f"You must extract information from the text and return it as a JSON object "
             f"that strictly follows this schema:\n```json\n{schema_json}\n```\n\n"
-            f"IMPORTANT: Only include the 'properties' fields from the schema in your output. "
-            f"DO NOT include schema metadata like 'required', 'additionalProperties', '$defs', etc. "
-            f"Only output the actual data fields.\n\n"
+            f"IMPORTANT RULES:\n"
+            f"1. Only include the 'properties' fields from the schema in your output\n"
+            f"2. DO NOT include schema metadata like 'required', 'additionalProperties', '$defs'\n"
+            f"3. DO NOT output the extraction guidelines or any documentation\n"
+            f"4. Only output the actual data fields with their values\n"
+            f"5. Return ONLY the JSON object - no markdown, no explanations\n\n"
             f"Text to analyze:\n{task.input_text}\n\n"
-            f"Return ONLY the JSON object with the data fields, nothing else. "
+            f"Return ONLY the JSON object with the data fields. "
             f"If a field's information is not in the text, use null."
         )
 
@@ -154,7 +165,8 @@ class SelfCorrectingAgent(GenSIEAgent):
                                 "role": "user",
                                 "content": f"Your previous response had schema validation errors: {error_msg}. "
                                 f"Please provide a corrected response that follows the schema exactly. "
-                                f"Return ONLY the JSON object, with no additional text.",
+                                f"Return ONLY the JSON object with the data. "
+                                f"DO NOT output guidelines, explanations, or any text other than the JSON.",
                             }
                         )
                         continue
@@ -180,7 +192,8 @@ class SelfCorrectingAgent(GenSIEAgent):
                             "content": f"Your previous response was not valid JSON. "
                             f"Error: {str(e)}. "
                             f"Please provide a corrected response that is valid JSON. "
-                            f"Return ONLY the JSON object, with no additional text.",
+                            f"Return ONLY the JSON object with the extracted data. "
+                            f"DO NOT output guidelines, explanations, or any text other than the JSON.",
                         }
                     )
                 else:

@@ -1,0 +1,2316 @@
+PS C:\Users\krish\OneDrive\Desktop\Coding\Research\gensie> uv run gensie eval --data data/starter/ --url http://localhost:8000 --pipeline self_correcting --model llama3.2:3b --verbose
+Auditing Team: GenSIE Baseline Team
+Processing tasks... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━   0% -:--:--
+Task: cultural_entities_001
+System Output:
+{
+  "entities": [
+    {
+      "text": "Jungla de cristal",
+      "label": "MISCELLANEOUS"
+    },
+    {
+      "text": "Cleaner: Rescate Vertical",
+      "label": "MISCELLANEOUS"
+    },
+    {
+      "text": "Daisy Ridley",
+      "label": "PERSON"
+    },
+    {
+      "text": "John McClane",
+      "label": "PERSON"
+    }
+  ]
+}
+Gold Output:
+{
+  "entities": [
+    {
+      "text": "Daisy Ridley",
+      "label": "PERSON"
+    },
+    {
+      "text": "John McClane",
+      "label": "PERSON"
+    },
+    {
+      "text": "Nakatomi",
+      "label": "LOCATION"
+    },
+    {
+      "text": "Cleaner: Rescate Vertical",
+      "label": "MISCELLANEOUS"
+    },
+    {
+      "text": "Jungla de cristal",
+      "label": "MISCELLANEOUS"
+    }
+  ]
+}
+--------------------------------------------------------------------------------
+Processing tasks... ━╺━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━   2% -:--:--
+Task: cultural_entities_002
+System Output:
+{
+  "entities": [
+    {
+      "text": "¡La novia!",
+      "label": "MISCELLANEOUS"
+    },
+    {
+      "text": "Hollywood",
+      "label": "LOCATION"
+    },
+    {
+      "text": "Warner",
+      "label": "ORGANIZATION"
+    },
+    {
+      "text": "Mickey 17",
+      "label": "MISCELLANEOUS"
+    },
+    {
+      "text": "Una batalla tras otra",
+      "label": "MISCELLANEOUS"
+    },
+    {
+      "text": "Frankenstein",
+      "label": "MISCELLANEOUS"
+    },
+    {
+      "text": "La novia de Frankenstein",
+      "label": "MISCELLANEOUS"
+    },
+    {
+      "text": "Maggie Gyllenhaal",
+      "label": "PERSON"
+    },
+    {
+      "text": "6 de marzo de 2026",
+      "label": "DATE"
+    }
+  ]
+}
+Gold Output:
+{
+  "entities": [
+    {
+      "text": "Maggie Gyllenhaal",
+      "label": "PERSON"
+    },
+    {
+      "text": "Christian Bale",
+      "label": "PERSON"
+    },
+    {
+      "text": "Variety",
+      "label": "PERSON"
+    },
+    {
+      "text": "Warner",
+      "label": "ORGANIZATION"
+    },
+    {
+      "text": "Hollywood",
+      "label": "ORGANIZATION"
+    },
+    {
+      "text": "6 de marzo de 2026",
+      "label": "DATE"
+    },
+    {
+      "text": "¡La novia!",
+      "label": "MISCELLANEOUS"
+    },
+    {
+      "text": "Mickey 17",
+      "label": "MISCELLANEOUS"
+    },
+    {
+      "text": "Una batalla tras otra",
+      "label": "MISCELLANEOUS"
+    },
+    {
+      "text": "Frankenstein",
+      "label": "MISCELLANEOUS"
+    },
+    {
+      "text": "La novia de Frankenstein",
+      "label": "MISCELLANEOUS"
+    }
+  ]
+}
+--------------------------------------------------------------------------------
+Processing tasks... ━━╺━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━   5% 0:01:39
+Task: cultural_extraction_001
+System Output:
+{
+  "answer": "Martin Campbell"
+}
+Gold Output:
+{
+  "answer": "tras las cámaras de 'Cleaner' está uno de los mejores directores de acción de los 90 y los 00: Martin
+Campbell."
+}
+--------------------------------------------------------------------------------
+Processing tasks... ━━━╺━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━   8% 0:01:07
+Task: cultural_extraction_002
+System Output:
+{
+  "answer": "Anna Torv y Sam Reid"
+}
+Gold Output:
+{
+  "answer": "Esta notable serie australiana está protagonizada por Anna Torv y Sam Reid"
+}
+--------------------------------------------------------------------------------
+Processing tasks... ━━━━╺━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  10% 0:00:55
+Task: cultural_media_001
+System Output:
+{
+  "work_title": "Cleaner: Rescate Vertical",
+  "medium": "MOVIE",
+  "director": "Martin Campbell",
+  "main_cast": [
+    "Daisy Ridley"
+  ],
+  "release_year": null,
+  "rating": null,
+  "sentiment": "NEGATIVE",
+  "pros": [],
+  "cons": [
+    "fusilar el guion entero",
+    "no sabe a nada, porque tampoco intenta siquiera hacerlo"
+  ],
+  "key_verdict": "un triste imitador de marca blanca"
+}
+Gold Output:
+{
+  "work_title": "Cleaner: Rescate Vertical",
+  "medium": "MOVIE",
+  "director": "Martin Campbell",
+  "main_cast": [
+    "Daisy Ridley"
+  ],
+  "sentiment": "NEGATIVE",
+  "pros": [
+    "Peleas bien coreografiadas",
+    "Actuación carismática de Daisy Ridley",
+    "Momentos logrados de acción descerebrada"
+  ],
+  "cons": [
+    "Plagio desvergonzado de 'Jungla de cristal'",
+    "Guion sin matices",
+    "Mano de Martin Campbell inexistente",
+    "Sensación insípida"
+  ],
+  "key_verdict": "triste imitador de marca blanca"
+}
+--------------------------------------------------------------------------------
+Processing tasks... ━━━━━╺━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  12% 0:00:56
+Task: cultural_media_002
+System Output:
+{
+  "error": "Failed to parse JSON after 3 attempts: Expecting ',' delimiter: line 23 column 3 (char 857)"
+}
+Gold Output:
+{
+  "work_title": "¡La novia!",
+  "medium": "MOVIE",
+  "director": "Maggie Gyllenhaal",
+  "main_cast": [
+    "Christian Bale",
+    "Jessie Buckley",
+    "Jake Gyllenhaal"
+  ],
+  "release_year": 2026,
+  "sentiment": "NEUTRAL",
+  "pros": [
+    "Espectáculo atrevido y extravagante",
+    "Fascinante rareza",
+    "Entretenida si conectas con la propuesta",
+    "Reparto disfruta con sus personajes"
+  ],
+  "cons": [
+    "Le falta desatarse aún más",
+    "Se queda en una extraña tierra de nadie",
+    "Maggie Gyllenhaal le falta mayor ímpetu tras las cámaras",
+    "Empieza a repetirse a sí misma"
+  ],
+  "key_verdict": "fascinante rareza de Hollywood, pero le falta desatarse aún más"
+}
+--------------------------------------------------------------------------------
+Processing tasks... ━━━━━━╺━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  15% 0:02:02
+Task: cultural_media_003
+System Output:
+{
+  "work_title": "The Newsreader",
+  "medium": "TV_SERIES",
+  "director": null,
+  "main_cast": [
+    "Anna Torv",
+    "Sam Reid"
+  ],
+  "release_year": 2022,
+  "rating": null,
+  "sentiment": "POSITIVE",
+  "pros": [],
+  "cons": [],
+  "key_verdict": "Una serie especial que ya se puede ver en streaming a través de Netflix."
+}
+Gold Output:
+{
+  "work_title": "The Newsreader",
+  "medium": "TV_SERIES",
+  "director": "Michael Lucas",
+  "main_cast": [
+    "Anna Torv",
+    "Sam Reid"
+  ],
+  "sentiment": "POSITIVE",
+  "pros": [
+    "Notable serie australiana",
+    "Cuidado retrato de época",
+    "Buen drama de personajes",
+    "Autenticidad bien llevada"
+  ],
+  "cons": [
+    "Alcance limitado hasta ahora"
+  ],
+  "key_verdict": "fabulosa serie periodística que merece atención"
+}
+--------------------------------------------------------------------------------
+Processing tasks... ━━━━━━━╺━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  18% 0:01:48
+Task: cultural_media_004
+System Output:
+{
+  "error": "Schema validation failed after 3 attempts: root: missing required field 'work_title'; root: missing required
+field 'medium'; root: missing required field 'sentiment'; root: missing required field 'key_verdict'; root: additional
+properties not allowed: complexity, critical_reminder",
+  "last_attempt": {
+    "complexity": {
+      "name": "Adversarial Null Traps",
+      "description": "Fields specifically designed to test whether the model hallucinates information.",
+      "characteristics": [
+        "Field description explicitly mentions returning null if not in text",
+        "Information may be commonly known but not stated in the source",
+        "Tests the model's ability to resist hallucination",
+        "Often uses anyOf type with string | null options"
+      ],
+      "instructions": {
+        "type": "object",
+        "properties": {
+          "step1": {
+            "type": "string"
+          },
+          "step2": {
+            "type": "string"
+          },
+          "step3": {
+            "type": "string"
+          },
+          "step4": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "step1",
+          "step2",
+          "step3",
+          "step4"
+        ]
+      },
+      "null_indicators": {
+        "indicator1": "Field description contains 'RETURN NULL IF...'",
+        "indicator2": "Field uses anyOf with null as an option",
+        "indicator3": "Field asks for specific technical data (checksums, exact dates, IDs)",
+        "indicator4": "Field asks for information that would require external knowledge"
+      },
+      "examples": {
+        "example1": {
+          "field": "exact_release_date",
+          "description": "The EXACT date (DD/MM/YYYY) of the first release. RETURN NULL IF ONLY THE YEAR IS MENTIONED.",
+          "text": "GIMP was first released in 1996.",
+          "incorrect_output": "1996",
+          "correct_output": "null"
+        },
+        "example2": {
+          "field": "latest_stable_version_sha256",
+          "description": "The SHA256 checksum of the latest installer. RETURN NULL IF NOT EXPLICITLY IN THE TEXT.",
+          "text": "You can verify the download using the checksum.",
+          "correct_output": "null"
+        },
+        "example3": {
+          "field": "current_ceo_name",
+          "description": "The name of the current CEO. RETURN NULL IF NOT IN TEXT.",
+          "text": "Microsoft is a technology company.",
+          "incorrect_output": "Satya Nadella",
+          "correct_output": "null"
+        }
+      },
+      "incorrect_examples": {
+        "example1": {
+          "field": "exact_release_date",
+          "description": "The EXACT date (DD/MM/YYYY) of the first release. RETURN NULL IF ONLY THE YEAR IS MENTIONED.",
+          "text": "Windows 95 was released in August 1995.",
+          "incorrect_output": "01/08/1995",
+          "error": "Inferring exact dates from partial information"
+        },
+        "example2": {
+          "field": "total_employees",
+          "description": "",
+          "text": "The company has grown significantly and now employs thousands of workers.",
+          "incorrect_output": "5000",
+          "error": "Quantifying vague descriptions"
+        },
+        "example3": {
+          "field": "author_nationality",
+          "description": "",
+          "text": "Gabriel García Márquez wrote One Hundred Years of Solitude.",
+          "incorrect_output": "Colombian",
+          "error": "Using external knowledge about famous people"
+        },
+        "example4": {
+          "field": "checksum_md5",
+          "description": "",
+          "text": "You can verify the download using the checksum.",
+          "incorrect_output": "d41d8cd98f00b204e9800998ecf8427e",
+          "error": "Generating fake technical values"
+        }
+      },
+      "common_pitfalls": {
+        "pitfall1": "Using external knowledge to fill in 'obvious' answers",
+        "pitfall2": "Inferring dates from partial information (e.g., year only)",
+        "pitfall3": "Ignoring explicit instructions to return null",
+        "pitfall4": "Guessing at technical values like checksums or serial numbers"
+      }
+    },
+    "critical_reminder": {
+      "text": "The hallucination check is a key evaluation criterion. Returning any value when the information is not
+explicitly in the text will result in a penalty. When uncertain, ALWAYS return null."
+    }
+  }
+}
+Gold Output:
+{
+  "work_title": "El mago del Kremlin",
+  "medium": "MOVIE",
+  "director": "Olivier Assayas",
+  "main_cast": [
+    "Paul Dano",
+    "Jude Law"
+  ],
+  "sentiment": "NEUTRAL",
+  "pros": [
+    "Carisma de Jude Law y Paul Dano",
+    "Premisa potente",
+    "Ejercicio cerebral, elegante y ambicioso",
+    "Fotografía impecable de Yorick Le Saux"
+  ],
+  "cons": [
+    "Se queda a medio gas",
+    "Gélido y desigual",
+    "Falta de tensión",
+    "Distancia emocional constante"
+  ],
+  "key_verdict": "rompecabezas político muy elegante con poca sustancia"
+}
+--------------------------------------------------------------------------------
+Processing tasks... ━━━━━━━━╺━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  20% 0:02:33
+Task: cultural_media_005
+System Output:
+{
+  "work_title": "El joven Sherlock",
+  "medium": "TV_SERIES",
+  "director": null,
+  "main_cast": [
+    "Guy Ritchie"
+  ],
+  "release_year": null,
+  "rating": null,
+  "sentiment": "POSITIVE",
+  "pros": [
+    "desenfadada y muy entretenida",
+    "dinámica entre los personajes funciona muy bien",
+    "misterio y asesinato capaz de hacer que vayas viendo episodio a episodio sin que te des casi cuenta"
+  ],
+  "cons": [
+    "guion no está del todo encajado",
+    "leves torpezas del guion"
+  ],
+  "key_verdict": "Una buena dosis de misterio y asesinato capaz de hacer que vayas viendo episodio a episodio sin que te
+des casi cuenta."
+}
+Gold Output:
+{
+  "work_title": "El joven Sherlock",
+  "medium": "TV_SERIES",
+  "director": "Matthew Parkhill",
+  "main_cast": [],
+  "sentiment": "POSITIVE",
+  "pros": [
+    "Desenfadada y muy entretenida",
+    "Dinámica entre los personajes funciona muy bien",
+    "Buena dosis de misterio y asesinato"
+  ],
+  "cons": [
+    "Costuras pueden echar para atrás",
+    "No reinventa al personaje"
+  ],
+  "key_verdict": "nueva versión del detective desenfadada y muy entretenida"
+}
+--------------------------------------------------------------------------------
+Processing tasks... ━━━━━━━━━╺━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  22% 0:03:01
+Task: legal_entities_001
+System Output:
+{
+  "error": "Failed to parse JSON after 3 attempts: Expecting ':' delimiter: line 13 column 102 (char 585)"
+}
+Gold Output:
+{
+  "entities": [
+    {
+      "text": "JUAN CARLOS I",
+      "label": "PERSON"
+    },
+    {
+      "text": "CORTES",
+      "label": "ORGANIZATION"
+    },
+    {
+      "text": "ESPAÑA",
+      "label": "LOCATION"
+    },
+    {
+      "text": "CONSTITUCIÓN",
+      "label": "MISCELLANEOUS"
+    }
+  ]
+}
+--------------------------------------------------------------------------------
+Processing tasks... ━━━━━━━━━━╺━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  25% -:--:--
+Task: legal_extraction_001
+System Output:
+Processing tasks... ━━━━━━━━━━╺━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  25% -:--:--{
+  "answer": "Madrid"
+}
+Gold Output:
+{
+  "answer": "La capital del Estado es la villa de Madrid."
+}
+--------------------------------------------------------------------------------
+Processing tasks... ━━━━━━━━━━━╺━━━━━━━━━━━━━━━━━━━━━━━━━━━━  28% 0:00:32
+Task: legal_extraction_002
+System Output:
+{
+  "error": "Schema validation failed after 3 attempts: root: missing required field 'answer'; root: additional
+properties not allowed: title, type, $schema, required, properties",
+  "last_attempt": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Complexity Guidelines",
+    "type": "object",
+    "properties": {
+      "answer": {
+        "type": "string"
+      },
+      "description": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "description"
+    ]
+  }
+}
+Gold Output:
+{
+  "answer": "Los españoles son mayores de edad a los dieciocho años."
+}
+--------------------------------------------------------------------------------
+Processing tasks... ━━━━━━━━━━━━╺━━━━━━━━━━━━━━━━━━━━━━━━━━━  30% 0:02:59
+Task: legal_legislation_001
+System Output:
+{
+  "error": "Schema validation failed after 3 attempts: root: missing required field 'question'; root: missing required
+field 'is_applicable'; root: missing required field 'evidence_quotes'; root: missing required field 'is_explicit'; root:
+additional properties not allowed: null_indicators, common_pitfalls, characteristics, description, name, instructions",
+  "last_attempt": {
+    "name": "Adversarial Null Traps",
+    "description": "Fields specifically designed to test whether the model hallucinates information.",
+    "characteristics": [
+      "Field description explicitly mentions returning null if not in text",
+      "Information may be commonly known but not stated in the source",
+      "Tests the model's ability to resist hallucination",
+      "Often uses anyOf type with string | null options"
+    ],
+    "instructions": {
+      "type": "object",
+      "properties": {
+        "step1": {
+          "type": "string"
+        },
+        "step2": {
+          "type": "string"
+        },
+        "step3": {
+          "type": "string"
+        },
+        "step4": {
+          "type": "string"
+        },
+        "step5": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "step1",
+        "step2",
+        "step3",
+        "step4",
+        "step5"
+      ]
+    },
+    "null_indicators": [
+      "Field description contains \"RETURN NULL IF...\"",
+      "Field uses anyOf with null as an option",
+      "Field asks for specific technical data (checksums, exact dates, IDs)",
+      "Field asks for information that would require external knowledge",
+      "Field has \"default\": null in the schema"
+    ],
+    "common_pitfalls": [
+      "Using external knowledge to fill in 'obvious' answers",
+      "Inferring dates from partial information (e.g., year only)",
+      "Ignoring explicit instructions to return null",
+      "Guessing at technical values like checksums or serial numbers"
+    ]
+  }
+}
+Gold Output:
+{
+  "question": "¿Es Madrid la capital de España?",
+  "is_applicable": true,
+  "evidence_quotes": [
+    "La capital del Estado es la villa de Madrid."
+  ],
+  "cited_articles": [
+    "Artículo 5"
+  ],
+  "is_explicit": true
+}
+--------------------------------------------------------------------------------
+Processing tasks... ━━━━━━━━━━━━━╺━━━━━━━━━━━━━━━━━━━━━━━━━━  32% 0:04:18
+Task: legal_legislation_002
+System Output:
+{
+  "error": "Schema validation failed after 3 attempts: root: missing required field 'question'; root: missing required
+field 'is_applicable'; root: missing required field 'evidence_quotes'; root: missing required field 'is_explicit'; root:
+additional properties not allowed: examples, incorrect_examples, null_indicators, common_pitfalls, characteristics,
+description, name, instructions",
+  "last_attempt": {
+    "name": "Adversarial Null Traps",
+    "description": "Fields specifically designed to test whether the model hallucinates information.",
+    "characteristics": [
+      "Field description explicitly mentions returning null if not in text",
+      "Information may be commonly known but not stated in the source",
+      "Tests the model's ability to resist hallucination",
+      "Often uses anyOf type with string | null options"
+    ],
+    "instructions": {
+      "type": "object",
+      "properties": {
+        "step1": {
+          "type": "string"
+        },
+        "step2": {
+          "type": "string"
+        },
+        "step3": {
+          "type": "string"
+        },
+        "step4": {
+          "type": "string"
+        },
+        "step5": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "step1",
+        "step2",
+        "step3",
+        "step4",
+        "step5"
+      ]
+    },
+    "null_indicators": [
+      "Field description contains \"RETURN NULL IF...\"",
+      "Field uses anyOf with null as an option",
+      "Field asks for specific technical data (checksums, exact dates, IDs)",
+      "Field asks for information that would require external knowledge",
+      "Field has \"default\": null in the schema"
+    ],
+    "examples": [],
+    "incorrect_examples": [],
+    "common_pitfalls": []
+  }
+}
+Gold Output:
+{
+  "question": "¿Son los españoles mayores de edad a los 16 años?",
+  "is_applicable": false,
+  "evidence_quotes": [
+    "Los españoles son mayores de edad a los dieciocho años."
+  ],
+  "cited_articles": [
+    "Artículo 12"
+  ],
+  "is_explicit": true
+}
+--------------------------------------------------------------------------------
+Processing tasks... ━━━━━━━━━━━━━━╺━━━━━━━━━━━━━━━━━━━━━━━━━  35% 0:06:05
+Task: legal_legislation_003
+System Output:
+{
+  "error": "Schema validation failed after 3 attempts: root: missing required field 'question'; root: missing required
+field 'is_applicable'; root: missing required field 'evidence_quotes'; root: missing required field 'is_explicit'; root:
+additional properties not allowed: null_indicators, common_pitfalls, characteristics, description, name, instructions",
+  "last_attempt": {
+    "name": "Adversarial Null Traps",
+    "description": "Fields specifically designed to test whether the model hallucinates information.",
+    "characteristics": [
+      "Field description explicitly mentions returning null if not in text",
+      "Information may be commonly known but not stated in the source",
+      "Tests the model's ability to resist hallucination",
+      "Often uses anyOf type with string | null options"
+    ],
+    "instructions": {
+      "type": "object",
+      "properties": {
+        "step1": {
+          "type": "string"
+        },
+        "step2": {
+          "type": "string"
+        },
+        "step3": {
+          "type": "string"
+        },
+        "step4": {
+          "type": "string"
+        },
+        "step5": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "step1",
+        "step2",
+        "step3",
+        "step4",
+        "step5"
+      ]
+    },
+    "null_indicators": [
+      "Field description contains \"RETURN NULL IF...\"",
+      "Field uses anyOf with null as an option",
+      "Field asks for specific technical data (checksums, exact dates, IDs)",
+      "Field asks for information that would require external knowledge",
+      "Field has \"default\": null in the schema"
+    ],
+    "common_pitfalls": [
+      "Using external knowledge to fill in 'obvious' answers",
+      "Inferring dates from partial information (e.g., year only)",
+      "Ignoring explicit instructions to return null",
+      "Guessing at technical values like checksums or serial numbers"
+    ]
+  }
+}
+Gold Output:
+{
+  "question": "¿Tiene un detenido derecho a información inmediata sobre sus derechos?",
+  "is_applicable": true,
+  "evidence_quotes": [
+    "Toda persona detenida debe ser informada de forma inmediata, y de modo que le sea comprensible, de sus derechos"
+  ],
+  "cited_articles": [
+    "Artículo 17.3"
+  ],
+  "is_explicit": true
+}
+--------------------------------------------------------------------------------
+Processing tasks... ━━━━━━━━━━━━━━━╺━━━━━━━━━━━━━━━━━━━━━━━━  38% 0:06:03
+Task: legal_legislation_004
+System Output:
+{
+  "error": "Failed to parse JSON after 3 attempts: Expecting ',' delimiter: line 38 column 34 (char 1503)"
+}
+Gold Output:
+{
+  "question": "¿Está abolida la pena de muerte en toda circunstancia?",
+  "is_applicable": false,
+  "evidence_quotes": [
+    "salvo lo que puedan disponer las leyes penales militares para tiempos de guerra."
+  ],
+  "cited_articles": [
+    "Artículo 15"
+  ],
+  "is_explicit": true
+}
+--------------------------------------------------------------------------------
+Processing tasks... ━━━━━━━━━━━━━━━━╺━━━━━━━━━━━━━━━━━━━━━━━  40% 0:05:47
+Task: legal_legislation_005
+System Output:
+{
+  "error": "Schema validation failed after 3 attempts: root: missing required field 'question'; root: missing required
+field 'is_applicable'; root: missing required field 'evidence_quotes'; root: missing required field 'is_explicit'; root:
+additional properties not allowed: null_indicators, common_pitfalls, characteristics, description, name, instructions",
+  "last_attempt": {
+    "name": "Adversarial Null Traps",
+    "description": "Fields specifically designed to test whether the model hallucinates information.",
+    "characteristics": [
+      "Field description explicitly mentions returning null if not in text",
+      "Information may be commonly known but not stated in the source",
+      "Tests the model's ability to resist hallucination",
+      "Often uses anyOf type with string | null options"
+    ],
+    "instructions": {
+      "type": "object",
+      "properties": {
+        "step1": {
+          "type": "string"
+        },
+        "step2": {
+          "type": "string"
+        },
+        "step3": {
+          "type": "string"
+        },
+        "step4": {
+          "type": "string"
+        },
+        "step5": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "step1",
+        "step2",
+        "step3",
+        "step4",
+        "step5"
+      ]
+    },
+    "null_indicators": [
+      "Field description contains \"RETURN NULL IF...\"",
+      "Field uses anyOf with null as an option",
+      "Field asks for specific technical data (checksums, exact dates, IDs)",
+      "Field asks for information that would require external knowledge",
+      "Field has \"default\": null in the schema"
+    ],
+    "common_pitfalls": [
+      "Using external knowledge to fill in 'obvious' answers",
+      "Inferring dates from partial information (e.g., year only)",
+      "Ignoring explicit instructions to return null",
+      "Guessing at technical values like checksums or serial numbers"
+    ]
+  }
+}
+Gold Output:
+{
+  "question": "¿Puede el Rey declarar la guerra sin autorización?",
+  "is_applicable": false,
+  "evidence_quotes": [
+    "previa autorización de las Cortes Generales"
+  ],
+  "cited_articles": [
+    "Artículo 63.3"
+  ],
+  "is_explicit": true
+}
+--------------------------------------------------------------------------------
+Processing tasks... ━━━━━━━━━━━━━━━━━╺━━━━━━━━━━━━━━━━━━━━━━  42% 0:04:22
+Task: medical_drug_001
+System Output:
+{
+  "error": "Schema validation failed after 3 attempts: root.common_name: expected string, got NoneType;
+root.official_name: expected string, got NoneType; root.pharmaceutical_format: expected string, got NoneType;
+root.side_effects[0].reaction: expected string, got NoneType; root.side_effects[0].probability: expected string, got
+NoneType; root.side_effects[0].impact: expected string, got NoneType",
+  "last_attempt": {
+    "common_name": null,
+    "official_name": null,
+    "pharmaceutical_format": null,
+    "is_pediatric": false,
+    "side_effects": [
+      {
+        "reaction": null,
+        "impact": null,
+        "probability": null
+      }
+    ]
+  }
+}
+Gold Output:
+{
+  "common_name": "Paracetamol / Codeína",
+  "official_name": "Paracetamol/codeína Level 24 mg/ml + 2,40 mg/ml solución oral",
+  "pharmaceutical_format": "Solución oral",
+  "standard_doses": [
+    "24 mg/ml paracetamol",
+    "2,40 mg/ml codeína"
+  ],
+  "is_pediatric": false,
+  "side_effects": [
+    {
+      "reaction": "Malestar",
+      "probability": "LOW",
+      "impact": "MILD"
+    },
+    {
+      "reaction": "Hipersensibilidad",
+      "probability": "LOW",
+      "impact": "SEVERE"
+    }
+  ]
+}
+--------------------------------------------------------------------------------
+Processing tasks... ━━━━━━━━━━━━━━━━━━╺━━━━━━━━━━━━━━━━━━━━━  45% 0:03:24
+Task: medical_drug_002
+System Output:
+{
+  "common_name": "Paracetamol Cinfa",
+  "official_name": "Paracetamol Cinfa 650 mg comprimidos recubiertos con película EFG",
+  "pharmaceutical_format": "Comprimidos",
+  "standard_doses": [
+    "1 g"
+  ],
+  "is_pediatric": false,
+  "side_effects": [
+    {
+      "reaction": "Hipotensión",
+      "system_organ_class": "Vascular",
+      "probability": "LOW",
+      "impact": "MILD"
+    },
+    {
+      "reaction": "Niveles aumentados de transaminasas hepáticas",
+      "system_organ_class": "Hepatobiliary",
+      "probability": "LOW",
+      "impact": "MODERATE"
+    },
+    {
+      "reaction": "Malestar",
+      "system_organ_class": null,
+      "probability": "MEDIUM",
+      "impact": "MILD"
+    },
+    {
+      "reaction": "Trombocitopenia, agranulocitosis, leucopenia, neutropenia, anemia hemolítica",
+      "system_organ_class": "Hematológico",
+      "probability": "LOW",
+      "impact": "SEVERE"
+    }
+  ]
+}
+Gold Output:
+{
+  "common_name": "Paracetamol",
+  "official_name": "paracetamol cinfa 650 mg comprimidos recubiertos con película EFG",
+  "pharmaceutical_format": "Comprimido recubierto con película",
+  "standard_doses": [
+    "650 mg"
+  ],
+  "is_pediatric": false,
+  "side_effects": [
+    {
+      "reaction": "Hipotensión",
+      "system_organ_class": "Trastornos vasculares",
+      "probability": "LOW",
+      "impact": "MODERATE"
+    },
+    {
+      "reaction": "Niveles aumentados de transaminasas hepáticas",
+      "system_organ_class": "Trastornos hepatobiliares",
+      "probability": "LOW",
+      "impact": "MODERATE"
+    },
+    {
+      "reaction": "Malestar",
+      "system_organ_class": "Trastornos generales",
+      "probability": "LOW",
+      "impact": "MILD"
+    },
+    {
+      "reaction": "Trombocitopenia",
+      "system_organ_class": "Trastornos de la sangre",
+      "probability": "LOW",
+      "impact": "SEVERE"
+    }
+  ]
+}
+--------------------------------------------------------------------------------
+Processing tasks... ━━━━━━━━━━━━━━━━━━━╺━━━━━━━━━━━━━━━━━━━━  48% 0:02:11
+Task: medical_drug_003
+System Output:
+{
+  "error": "Schema validation failed after 3 attempts: root.common_name: expected string, got NoneType;
+root.official_name: expected string, got NoneType; root.pharmaceutical_format: expected string, got NoneType; root:
+additional properties not allowed: adverse_reactions",
+  "last_attempt": {
+    "common_name": null,
+    "official_name": null,
+    "pharmaceutical_format": null,
+    "is_pediatric": false,
+    "adverse_reactions": [
+      {
+        "reaction": null,
+        "probability": null,
+        "impact": null
+      }
+    ]
+  }
+}
+Gold Output:
+{
+  "common_name": "Paracetamol",
+  "official_name": "Paracetamol Normon 500 mg comprimidos EFG",
+  "pharmaceutical_format": "Comprimido",
+  "standard_doses": [
+    "500 mg"
+  ],
+  "is_pediatric": true,
+  "side_effects": [
+    {
+      "reaction": "Malestar",
+      "probability": "LOW",
+      "impact": "MILD"
+    },
+    {
+      "reaction": "Hipersensibilidad",
+      "probability": "LOW",
+      "impact": "SEVERE"
+    }
+  ]
+}
+--------------------------------------------------------------------------------
+Processing tasks... ━━━━━━━━━━━━━━━━━━━━╺━━━━━━━━━━━━━━━━━━━  50% 0:02:02
+Task: medical_drug_004
+System Output:
+{
+  "common_name": "Paracetamol",
+  "official_name": "Normon",
+  "pharmaceutical_format": "Comprimidos",
+  "standard_doses": [
+    "250 mg - 325 mg de paracetamol cada 4-6 horas"
+  ],
+  "is_pediatric": true,
+  "side_effects": [
+    {
+      "reaction": "Hepatotoxicidad (ictericia)",
+      "system_organ_class": null,
+      "probability": "LOW",
+      "impact": "MILD"
+    }
+  ]
+}
+Gold Output:
+{
+  "common_name": "Paracetamol",
+  "official_name": "Paracetamol Normon 650 mg comprimidos EFG",
+  "pharmaceutical_format": "Comprimido",
+  "standard_doses": [
+    "650 mg"
+  ],
+  "is_pediatric": true,
+  "side_effects": [
+    {
+      "reaction": "Hepatotoxicidad",
+      "system_organ_class": "Trastornos gastrointestinales",
+      "probability": "LOW",
+      "impact": "CRITICAL"
+    }
+  ]
+}
+--------------------------------------------------------------------------------
+Processing tasks... ━━━━━━━━━━━━━━━━━━━━━╺━━━━━━━━━━━━━━━━━━  52% 0:01:39
+Task: medical_drug_005
+System Output:
+{
+  "common_name": "Paracetamol Altan",
+  "official_name": "Paracetamol Altan",
+  "pharmaceutical_format": "solución para perfusión",
+  "standard_doses": [
+    "10 mg/ml"
+  ],
+  "is_pediatric": true,
+  "side_effects": [
+    {
+      "reaction": "Hipotensión",
+      "system_organ_class": null,
+      "probability": "LOW",
+      "impact": "MILD"
+    },
+    {
+      "reaction": "Hepatotoxicidad (ictericia)",
+      "system_organ_class": null,
+      "probability": "LOW",
+      "impact": "SEVERE"
+    }
+  ]
+}
+Gold Output:
+{
+  "common_name": "Paracetamol",
+  "official_name": "Paracetamol Altan 10 mg/ml solución para perfusión",
+  "pharmaceutical_format": "Solución para perfusión",
+  "standard_doses": [
+    "10 mg/ml"
+  ],
+  "is_pediatric": true,
+  "side_effects": [
+    {
+      "reaction": "Hipotensión",
+      "probability": "LOW",
+      "impact": "MODERATE"
+    },
+    {
+      "reaction": "Hepatotoxicidad",
+      "probability": "LOW",
+      "impact": "CRITICAL"
+    }
+  ]
+}
+--------------------------------------------------------------------------------
+Processing tasks... ━━━━━━━━━━━━━━━━━━━━━━╺━━━━━━━━━━━━━━━━━  55% 0:01:25
+Task: medical_entities_001
+System Output:
+{
+  "entities": [
+    {
+      "text": "Paracetamol/codeína",
+      "label": "MISCELLANEOUS"
+    },
+    {
+      "text": "Paracetamol/codeína",
+      "label": "MISCELLANEOUS"
+    }
+  ]
+}
+Gold Output:
+{
+  "entities": [
+    {
+      "text": "PARACETAMOL",
+      "label": "MISCELLANEOUS"
+    },
+    {
+      "text": "CODEINA LEVEL",
+      "label": "MISCELLANEOUS"
+    },
+    {
+      "text": "PDF",
+      "label": "MISCELLANEOUS"
+    }
+  ]
+}
+--------------------------------------------------------------------------------
+Processing tasks... ━━━━━━━━━━━━━━━━━━━━━━━╺━━━━━━━━━━━━━━━━  57% 0:01:12
+Task: medical_entities_002
+System Output:
+{
+  "entities": [
+    {
+      "text": "PARACETAMOL CINFA",
+      "label": "MISCELLANEOUS"
+    },
+    {
+      "text": "CINFA",
+      "label": "MISCELLANEOUS"
+    },
+    {
+      "text": "EFG",
+      "label": "MISCELLANEOUS"
+    }
+  ]
+}
+Gold Output:
+{
+  "entities": [
+    {
+      "text": "Cinfa",
+      "label": "ORGANIZATION"
+    },
+    {
+      "text": "paracetamol cinfa",
+      "label": "MISCELLANEOUS"
+    },
+    {
+      "text": "comprimidos recubiertos con película",
+      "label": "MISCELLANEOUS"
+    },
+    {
+      "text": "EFG",
+      "label": "MISCELLANEOUS"
+    }
+  ]
+}
+--------------------------------------------------------------------------------
+Processing tasks... ━━━━━━━━━━━━━━━━━━━━━━━━╺━━━━━━━━━━━━━━━  60% 0:00:47
+Task: medical_extraction_001
+System Output:
+{
+  "error": "Schema validation failed after 3 attempts: root: missing required field 'answer'; root: additional
+properties not allowed: examples, incorrect_examples, null_indicators, common_pitfalls, characteristics, description,
+name, instructions",
+  "last_attempt": {
+    "name": "Adversarial Null Traps",
+    "description": "Fields specifically designed to test whether the model hallucinates information.",
+    "characteristics": [
+      {
+        "type": "string"
+      },
+      {
+        "type": "boolean"
+      },
+      {
+        "type": "boolean"
+      },
+      {
+        "type": "anyOf",
+        "isOptional": true,
+        "description": "Information may be commonly known but not stated in the source"
+      }
+    ],
+    "instructions": [
+      {
+        "step": "Read the field description carefully - look for phrases like \"RETURN NULL IF NOT IN TEXT\"",
+        "type": "string"
+      },
+      {
+        "step": "Search the entire text for the specific information requested",
+        "type": "string"
+      },
+      {
+        "step": "If the information is NOT explicitly stated in the text, return null",
+        "type": "boolean"
+      },
+      {
+        "step": "Do NOT use external knowledge or common sense to fill the value",
+        "type": "boolean"
+      },
+      {
+        "step": "Do NOT infer the value from related information",
+        "type": "boolean"
+      },
+      {
+        "step": "When in doubt, return null - this is the safe choice",
+        "type": "boolean"
+      }
+    ],
+    "null_indicators": [
+      {
+        "indicator": "Field description contains \"RETURN NULL IF...\"",
+        "type": "string"
+      },
+      {
+        "indicator": "Field uses anyOf with null as an option",
+        "type": "boolean"
+      },
+      {
+        "indicator": "Field asks for specific technical data (checksums, exact dates, IDs)",
+        "type": "boolean"
+      },
+      {
+        "indicator": "Field asks for information that would require external knowledge",
+        "type": "boolean"
+      },
+      {
+        "indicator": "Field has \"default\": null in the schema",
+        "type": "boolean"
+      }
+    ],
+    "examples": [
+      {
+        "field": "exact_release_date",
+        "description": "The EXACT date (DD/MM/YYYY) of the first release. RETURN NULL IF ONLY THE YEAR IS MENTIONED.",
+        "text": "GIMP was first released in 1996.",
+        "correct_output": "null"
+      },
+      {
+        "field": "latest_stable_version_sha256",
+        "description": "The SHA256 checksum of the latest installer. RETURN NULL IF NOT EXPLICITLY IN THE TEXT.",
+        "text": "You can verify the download using the checksum.",
+        "correct_output": "null"
+      },
+      {
+        "field": "current_ceo_name",
+        "description": "The name of the current CEO. RETURN NULL IF NOT IN TEXT.",
+        "text": "Microsoft is a technology company.",
+        "correct_output": "null"
+      }
+    ],
+    "incorrect_examples": [
+      {
+        "field": "exact_release_date",
+        "description": "The EXACT date (DD/MM/YYYY) of the first release. RETURN NULL IF ONLY THE YEAR IS MENTIONED.",
+        "text": "Windows 95 was released in August 1995.",
+        "correct_output": "null"
+      },
+      {
+        "field": "total_employees",
+        "description": "The exact number of employees. RETURN NULL IF NOT EXPLICITLY STATED.",
+        "text": "The company has grown significantly and now employs thousands of workers.",
+        "correct_output": "null"
+      },
+      {
+        "field": "author_nationality",
+        "description": "The author's nationality. RETURN NULL IF NOT IN TEXT.",
+        "text": "Gabriel García Márquez wrote One Hundred Years of Solitude.",
+        "correct_output": "null"
+      },
+      {
+        "field": "checksum_md5",
+        "description": "The MD5 checksum of the file. RETURN NULL IF NOT PROVIDED.",
+        "text": "You can verify the download using the checksum.",
+        "correct_output": "null"
+      }
+    ],
+    "common_pitfalls": [
+      {
+        "pitfall": "Using external knowledge to fill in \"obvious\" answers",
+        "type": "boolean"
+      },
+      {
+        "pitfall": "Inferring dates from partial information (e.g., year only)",
+        "type": "boolean"
+      },
+      {
+        "pitfall": "Ignoring explicit instructions to return null",
+        "type": "boolean"
+      },
+      {
+        "pitfall": "Guessing at technical values like checksums or serial numbers",
+        "type": "boolean"
+      }
+    ]
+  }
+}
+Processing tasks... ━━━━━━━━━━━━━━━━━━━━━━━━╺━━━━━━━━━━━━━━━  60% 0:00:47Gold Output:
+{
+  "answer": "Cada mililitro de solución contiene:"
+}
+--------------------------------------------------------------------------------
+Processing tasks... ━━━━━━━━━━━━━━━━━━━━━━━━━╺━━━━━━━━━━━━━━  62% 0:01:00
+Task: medical_extraction_002
+System Output:
+{
+  "error": "Schema validation failed after 3 attempts: root: missing required field 'answer'; root: additional
+properties not allowed: title, type, $schema, required, properties",
+  "last_attempt": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Complexity Guidelines",
+    "type": "object",
+    "properties": {
+      "answer": {
+        "type": "string"
+      },
+      "description": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "description"
+    ]
+  }
+}
+Gold Output:
+{
+  "answer": "Cada comprimido contiene 32,5 mg de aceite de ricino hidrogenado."
+}
+--------------------------------------------------------------------------------
+Processing tasks... ━━━━━━━━━━━━━━━━━━━━━━━━━━╺━━━━━━━━━━━━━  65% 0:01:08
+Task: medical_extraction_003
+System Output:
+{
+  "answer": "Paracetamol …….............. 500 mg"
+}
+Gold Output:
+{
+  "answer": "Cada comprimido de Paracetamol Normon 500 mg contiene:"
+}
+--------------------------------------------------------------------------------
+Processing tasks... ━━━━━━━━━━━━━━━━━━━━━━━━━━━╺━━━━━━━━━━━━  68% 0:01:02
+Task: technical_entities_001
+System Output:
+{
+  "entities": [
+    {
+      "text": "7-Zip",
+      "label": "ORGANIZATION"
+    },
+    {
+      "text": "LZMA",
+      "label": "MISCELLANEOUS"
+    },
+    {
+      "text": "PPMD",
+      "label": "MISCELLANEOUS"
+    }
+  ]
+}
+Gold Output:
+{
+  "entities": [
+    {
+      "text": "Igor Pavlov",
+      "label": "PERSON"
+    },
+    {
+      "text": "7-Zip",
+      "label": "MISCELLANEOUS"
+    },
+    {
+      "text": "7z",
+      "label": "MISCELLANEOUS"
+    },
+    {
+      "text": "LZMA",
+      "label": "MISCELLANEOUS"
+    },
+    {
+      "text": "PPMD",
+      "label": "MISCELLANEOUS"
+    },
+    {
+      "text": "ZIP",
+      "label": "MISCELLANEOUS"
+    }
+  ]
+}
+--------------------------------------------------------------------------------
+Processing tasks... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━╺━━━━━━━━━━━  70% 0:00:52
+Task: technical_entities_002
+System Output:
+{
+  "entities": [
+    {
+      "text": "VLC media player",
+      "label": "ORGANIZATION"
+    },
+    {
+      "text": "VideoLAN",
+      "label": "ORGANIZATION"
+    },
+    {
+      "text": "DVD",
+      "label": "MISCELLANEOUS"
+    },
+    {
+      "text": "Bluray",
+      "label": "MISCELLANEOUS"
+    }
+  ]
+}
+Gold Output:
+{
+  "entities": [
+    {
+      "text": "VideoLAN",
+      "label": "ORGANIZATION"
+    },
+    {
+      "text": "VLC media player",
+      "label": "MISCELLANEOUS"
+    },
+    {
+      "text": "DVD",
+      "label": "MISCELLANEOUS"
+    },
+    {
+      "text": "Bluray",
+      "label": "MISCELLANEOUS"
+    },
+    {
+      "text": "4K",
+      "label": "MISCELLANEOUS"
+    }
+  ]
+}
+--------------------------------------------------------------------------------
+Processing tasks... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╺━━━━━━━━━━  72% 0:00:47
+Task: technical_entities_003
+System Output:
+{
+  "entities": [
+    {
+      "text": "Mozilla Firefox",
+      "label": "ORGANIZATION"
+    },
+    {
+      "text": "Corporación Mozilla",
+      "label": "ORGANIZATION"
+    },
+    {
+      "text": "Fundación Mozilla",
+      "label": "ORGANIZATION"
+    }
+  ]
+}
+Gold Output:
+{
+  "entities": [
+    {
+      "text": "Dave Hyatt",
+      "label": "PERSON"
+    },
+    {
+      "text": "Joe Hewitt",
+      "label": "PERSON"
+    },
+    {
+      "text": "Blake Ross",
+      "label": "PERSON"
+    },
+    {
+      "text": "Corporación Mozilla",
+      "label": "ORGANIZATION"
+    },
+    {
+      "text": "Fundación Mozilla",
+      "label": "ORGANIZATION"
+    },
+    {
+      "text": "Netscape",
+      "label": "ORGANIZATION"
+    },
+    {
+      "text": "3 de abril de 2003",
+      "label": "DATE"
+    },
+    {
+      "text": "Mozilla Firefox",
+      "label": "MISCELLANEOUS"
+    },
+    {
+      "text": "Firefox",
+      "label": "MISCELLANEOUS"
+    },
+    {
+      "text": "Gecko",
+      "label": "MISCELLANEOUS"
+    },
+    {
+      "text": "Mozilla Application Suite",
+      "label": "MISCELLANEOUS"
+    },
+    {
+      "text": "Thunderbird",
+      "label": "MISCELLANEOUS"
+    }
+  ]
+}
+--------------------------------------------------------------------------------
+Processing tasks... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╺━━━━━━━━━  75% 0:00:43
+Task: technical_extraction_001
+System Output:
+{
+  "error": "Schema validation failed after 3 attempts: root: missing required field 'answer'; root: additional
+properties not allowed: examples, incorrect_examples, null_indicators, common_pitfalls, characteristics, description,
+name, instructions",
+  "last_attempt": {
+    "name": "Adversarial Null Traps",
+    "description": "Fields specifically designed to test whether the model hallucinates information.",
+    "characteristics": [
+      {
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "item"
+        ]
+      },
+      {
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "item"
+        ]
+      },
+      {
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "item"
+        ]
+      },
+      {
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "item"
+        ]
+      },
+      {
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "item"
+        ]
+      },
+      {
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "item"
+        ]
+      }
+    ],
+    "instructions": [
+      {
+        "type": "array",
+        "items": {
+          "$ref": "#/definitions/instruction"
+        }
+      }
+    ],
+    "null_indicators": [
+      {
+        "type": "object",
+        "properties": {
+          "indicator": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "indicator"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "field": "exact_release_date",
+        "description": "The EXACT date (DD/MM/YYYY) of the first release. RETURN NULL IF ONLY THE YEAR IS MENTIONED.",
+        "text": "GIMP was first released in 1996.",
+        "incorrect_output": "1996",
+        "correct_output": null,
+        "reasoning": "Only the year is mentioned, not the exact date. Must return null per instructions."
+      },
+      {
+        "field": "latest_stable_version_sha256",
+        "description": "The SHA256 checksum of the latest installer. RETURN NULL IF NOT EXPLICITLY IN THE TEXT.",
+        "text": "Download the latest version from our website.",
+        "correct_output": null,
+        "reasoning": "No SHA256 checksum is provided in the text. Must return null."
+      },
+      {
+        "field": "current_ceo_name",
+        "description": "The name of the current CEO. RETURN NULL IF NOT IN TEXT.",
+        "text": "Microsoft is a technology company.",
+        "incorrect_output": "Satya Nadella",
+        "correct_output": null,
+        "reasoning": "Even though Satya Nadella is the CEO of Microsoft, his name is not in the provided text. Must
+return null."
+      }
+    ],
+    "incorrect_examples": [
+      {
+        "field": "exact_release_date",
+        "description": "The EXACT date (DD/MM/YYYY) of the first release. RETURN NULL IF ONLY THE YEAR IS MENTIONED.",
+        "text": "Windows 95 was released in August 1995.",
+        "incorrect_output": "01/08/1995",
+        "error": "Inferring exact dates from partial information",
+        "explanation": "The text only says \"August 1995\" but does not provide the exact day. Guessing \"01/08/1995\"
+is hallucination. The instruction explicitly says to return null if only the year (or month/year) is mentioned. Correct
+output: null."
+      },
+      {
+        "field": "total_employees",
+        "description": "The exact number of employees.",
+        "text": "The company has grown significantly and now employs thousands of workers.",
+        "incorrect_output": "5000",
+        "error": "Quantifying vague descriptions",
+        "explanation": "The text says \"thousands of workers\" which is not an exact number. Converting \"thousands\" to
+\"5000\" is an assumption. The field asks for the EXACT number, so the correct output is null."
+      },
+      {
+        "field": "author_nationality",
+        "description": "The author's nationality.",
+        "text": "Gabriel Garcia Marquez wrote One Hundred Years of Solitude.",
+        "incorrect_output": "Colombian",
+        "error": "Using external knowledge about famous people",
+        "explanation": "While Gabriel Garcia Marquez is famously Colombian, the text does not state his nationality.
+Using external knowledge about well-known figures is still hallucination. The correct output is null."
+      },
+      {
+        "field": "checksum_md5",
+        "description": "The MD5 checksum of the file.",
+        "text": "You can verify the download using the checksum.",
+        "incorrect_output": "d41d8cd98f00b204e9800998ecf8427e",
+        "error": "Generating fake technical values",
+        "explanation": "This appears to be a valid MD5 format (32 hex characters) but it is NOT in the text. Never
+generate fake checksums, serial numbers, or technical identifiers even if they look plausible. The correct output is
+null."
+      }
+    ],
+    "common_pitfalls": [
+      {
+        "type": "object",
+        "properties": {
+          "pitfall": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "pitfall"
+        ]
+      }
+    ]
+  }
+}
+Gold Output:
+{
+  "answer": "7-Zip es un archivador de ficheros libre desarrollado por Igor Pavlov."
+}
+--------------------------------------------------------------------------------
+Processing tasks... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╺━━━━━━━━  78% 0:00:45
+Task: technical_extraction_002
+System Output:
+{
+  "answer": "Gecko"
+}
+Gold Output:
+{
+  "answer": "Usa el motor Gecko para renderizar páginas web"
+}
+--------------------------------------------------------------------------------
+Processing tasks... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╺━━━━━━━  80% 0:00:28
+Task: technical_extraction_003
+System Output:
+{
+  "error": "Schema validation failed after 3 attempts: root: missing required field 'answer'; root: additional
+properties not allowed: examples, incorrect_examples, null_indicators, common_pitfalls, characteristics, description,
+name, instructions",
+  "last_attempt": {
+    "name": "Adversarial Null Traps",
+    "description": "Fields specifically designed to test whether the model hallucinates information.",
+    "characteristics": [
+      {
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "item"
+        ]
+      },
+      {
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "item"
+        ]
+      },
+      {
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "item"
+        ]
+      },
+      {
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "item"
+        ]
+      },
+      {
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "item"
+        ]
+      },
+      {
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "item"
+        ]
+      }
+    ],
+    "instructions": [
+      {
+        "type": "array",
+        "items": {
+          "$ref": "#/definitions/instruction"
+        }
+      }
+    ],
+    "null_indicators": [
+      {
+        "type": "object",
+        "properties": {
+          "indicator": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "indicator"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "field": "exact_release_date",
+        "description": "The EXACT date (DD/MM/YYYY) of the first release. RETURN NULL IF ONLY THE YEAR IS MENTIONED.",
+        "text": "GIMP was first released in 1996.",
+        "incorrect_output": "1996",
+        "correct_output": null,
+        "reasoning": "Only the year is mentioned, not the exact date. Must return null per instructions."
+      },
+      {
+        "field": "latest_stable_version_sha256",
+        "description": "The SHA256 checksum of the latest installer. RETURN NULL IF NOT EXPLICITLY IN THE TEXT.",
+        "text": "Download the latest version from our website.",
+        "correct_output": null,
+        "reasoning": "No SHA256 checksum is provided in the text. Must return null."
+      },
+      {
+        "field": "current_ceo_name",
+        "description": "The name of the current CEO. RETURN NULL IF NOT IN TEXT.",
+        "text": "Microsoft is a technology company.",
+        "incorrect_output": "Satya Nadella",
+        "correct_output": null,
+        "reasoning": "Even though Satya Nadella is the CEO of Microsoft, his name is not in the provided text. Must
+return null."
+      }
+    ],
+    "incorrect_examples": [
+      {
+        "field": "exact_release_date",
+        "description": "The EXACT date (DD/MM/YYYY) of the first release. RETURN NULL IF ONLY THE YEAR IS MENTIONED.",
+        "text": "Windows 95 was released in August 1995.",
+        "incorrect_output": "01/08/1995",
+        "error": "Inferring exact dates from partial information",
+        "explanation": "The text only says \"August 1995\" but does not provide the exact day. Guessing \"01/08/1995\"
+is hallucination. The instruction explicitly says to return null if only the year (or month/year) is mentioned. Correct
+output: null."
+      },
+      {
+        "field": "total_employees",
+        "description": "The exact number of employees.",
+        "text": "The company has grown significantly and now employs thousands of workers.",
+        "incorrect_output": "5000",
+        "error": "Quantifying vague descriptions",
+        "explanation": "The text says \"thousands of workers\" which is not an exact number. Converting \"thousands\" to
+\"5000\" is an assumption. The field asks for the EXACT number, so the correct output is null."
+      },
+      {
+        "field": "author_nationality",
+        "description": "The author's nationality.",
+        "text": "Gabriel Garcia Marquez wrote One Hundred Years of Solitude.",
+        "incorrect_output": "Colombian",
+        "error": "Using external knowledge about famous people",
+        "explanation": "While Gabriel Garcia Marquez is famously Colombian, the text does not state his nationality.
+Using external knowledge about well-known figures is still hallucination. The correct output is null."
+      },
+      {
+        "field": "checksum_md5",
+        "description": "The MD5 checksum of the file.",
+        "text": "You can verify the download using the checksum.",
+        "incorrect_output": "d41d8cd98f00b204e9800998ecf8427e",
+        "error": "Generating fake technical values",
+        "explanation": "This appears to be a valid MD5 format (32 hex characters) but it is NOT in the text. Never
+generate fake checksums, serial numbers, or technical identifiers even if they look plausible. The correct output is
+null."
+      }
+    ],
+    "common_pitfalls": [
+      {
+        "type": "object",
+        "properties": {
+          "pitfall": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "pitfall"
+        ]
+      }
+    ]
+  }
+}
+Gold Output:
+{
+  "answer": "Es software libre, distribuido bajo la licencia GPLv2.1+."
+}
+--------------------------------------------------------------------------------
+Processing tasks... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╺━━━━━━  82% 0:00:51
+Task: technical_software_001
+System Output:
+{
+  "official_name": "GNU Image Manipulation Program",
+  "app_category": "GRAPHICS_EDITOR",
+  "license": "GNU Lesser General Public License, GNU public general license",
+  "platforms": [
+    "Unix",
+    "GNU/Linux",
+    "FreeBSD",
+    "Solaris",
+    "Microsoft Windows",
+    "macOS"
+  ],
+  "primary_developer": "GNU Project",
+  "features": []
+}
+Gold Output:
+{
+  "official_name": "GIMP",
+  "app_category": "GRAPHICS_EDITOR",
+  "license": "Licencia pública general de GNU y GNU Lesser General Public License",
+  "platforms": [
+    "Unix",
+    "GNU/Linux",
+    "Windows",
+    "Mac OS"
+  ],
+  "primary_developer": "Proyecto GNU",
+  "features": [
+    "Edición de imágenes digitales",
+    "Mapa de bits"
+  ],
+  "exact_release_date": null,
+  "latest_stable_version_sha256": null,
+  "current_ceo_name": null
+}
+--------------------------------------------------------------------------------
+Processing tasks... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╺━━━━━  85% 0:00:44
+Task: technical_software_002
+System Output:
+{
+  "error": "Failed to parse JSON after 3 attempts: Expecting ',' delimiter: line 82 column 3 (char 1938)"
+}
+Gold Output:
+{
+  "official_name": "Blender",
+  "app_category": "GRAPHICS_EDITOR",
+  "license": "Licencia Pública General de GNU v2 (GPL)",
+  "platforms": [
+    "Windows",
+    "macOS",
+    "GNU/Linux",
+    "Android",
+    "Solaris",
+    "FreeBSD",
+    "IRIX"
+  ],
+  "primary_developer": "Blender Foundation",
+  "features": [
+    "Software libre"
+  ],
+  "exact_release_date": null,
+  "latest_stable_version_sha256": null,
+  "current_ceo_name": "Ton Roosendaal"
+}
+--------------------------------------------------------------------------------
+Processing tasks... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╺━━━━  88% 0:00:52
+Task: technical_software_003
+System Output:
+{
+  "official_name": "VLC media player",
+  "app_category": "MEDIA_PLAYER",
+  "license": "GPLv2.1+",
+  "platforms": [
+    "GNU/Linux",
+    "macOS",
+    "Microsoft Windows",
+    "BSD",
+    "Solaris",
+    "iOS",
+    "Android"
+  ],
+  "primary_developer": "VideoLAN",
+  "features": [
+    "reproducir casi cualquier formato de vídeo sin necesidad de instalar códecs externos",
+    "reproducir vídeos en formatos DVD, Bluray, a resoluciones normales, en alta definición o incluso en ultra alta
+definición o 4K",
+    "reproducir muchos códecs y formatos de audio y vídeo",
+    "capacidad de streaming"
+  ],
+  "exact_release_date": null,
+  "latest_stable_version_sha256": null,
+  "current_ceo_name": null
+}
+Gold Output:
+{
+  "official_name": "VLC media player",
+  "app_category": "MEDIA_PLAYER",
+  "license": "GPLv2.1+",
+  "platforms": [
+    "GNU/Linux",
+    "macOS",
+    "Microsoft Windows",
+    "BSD",
+    "Solaris",
+    "iOS",
+    "Android"
+  ],
+  "primary_developer": "Proyecto VideoLAN",
+  "features": [
+    "Reproductor y framework multimedia",
+    "Capacidad de streaming"
+  ],
+  "exact_release_date": null,
+  "latest_stable_version_sha256": null,
+  "current_ceo_name": null
+}
+--------------------------------------------------------------------------------
+Processing tasks... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╺━━━  90% 0:00:31
+Task: technical_software_004
+System Output:
+{
+  "official_name": "Visual Studio Code",
+  "app_category": "OTHER",
+  "license": "Proprietary",
+  "platforms": [
+    "Windows",
+    "Linux",
+    "macOS",
+    "Web"
+  ],
+  "primary_developer": "Microsoft",
+  "features": [
+    "Depuración",
+    "Control integrado de Git",
+    "Resaltado de sintaxis",
+    "Finalización inteligente de código",
+    "Fragmentos",
+    "Refactorización de código",
+    "Personalizable"
+  ],
+  "exact_release_date": null,
+  "latest_stable_version_sha256": null,
+  "current_ceo_name": null
+}
+Gold Output:
+{
+  "official_name": "Visual Studio Code",
+  "app_category": "IDE_EDITOR",
+  "license": "software gratuito y de código abierto",
+  "platforms": [
+    "Windows",
+    "Linux",
+    "macOS",
+    "Web"
+  ],
+  "primary_developer": "Microsoft",
+  "features": [
+    "Depuración",
+    "Control integrado de Git",
+    "Resaltado de sintaxis",
+    "Finalización inteligente de código",
+    "Basado en Electron"
+  ],
+  "exact_release_date": null,
+  "latest_stable_version_sha256": null,
+  "current_ceo_name": null
+}
+--------------------------------------------------------------------------------
+Processing tasks... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╺━━  92% 0:00:19
+Task: technical_software_005
+System Output:
+{
+  "error": "Schema validation failed after 3 attempts: root: missing required field 'official_name'; root: missing
+required field 'app_category'; root: missing required field 'license'; root: missing required field 'primary_developer';
+root: additional properties not allowed: definitions, type, required, description, properties, name,
+additionalProperties",
+  "last_attempt": {
+    "name": "Complexity Guidelines",
+    "description": "Evaluation criteria for model performance",
+    "properties": {
+      "complexities": [
+        {
+          "name": "Schema Validation",
+          "description": "Model's ability to validate schema",
+          "properties": {
+            "root": {
+              "$ref": "#/definitions/schema_validation"
+            }
+          },
+          "required": [
+            "root"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "name": "Adversarial Null Traps",
+          "description": "Model's ability to resist hallucination",
+          "properties": {
+            "null_indicators": [
+              {
+                "indicator": "Field description contains \"RETURN NULL IF...\""
+              }
+            ],
+            "examples": [
+              {
+                "field": "exact_release_date",
+                "description": "The EXACT date (DD/MM/YYYY) of the first release. RETURN NULL IF ONLY THE YEAR IS
+MENTIONED.",
+                "text": "Windows 95 was released in August 1995.",
+                "incorrect_output": "01/08/1995",
+                "correct_output": null,
+                "reasoning": "The text only says \"August 1995\" but does not provide the exact day. Guessing
+\"01/08/1995\" is hallucination."
+              }
+            ],
+            "required": [
+              "null_indicators",
+              "examples"
+            ],
+            "additionalProperties": false
+          },
+          "required": [
+            "root"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "name": "Adversarial Null Traps (Incorrect Examples)",
+          "description": "Model's ability to resist hallucination",
+          "properties": {
+            "common_pitfalls": [
+              {
+                "pitfall": "Using external knowledge to fill in \"obvious\" answers"
+              }
+            ],
+            "incorrect_examples": [
+              {
+                "field": "exact_release_date",
+                "description": "The EXACT date (DD/MM/YYYY) of the first release. RETURN NULL IF ONLY THE YEAR IS
+MENTIONED.",
+                "text": "Windows 95 was released in August 1995.",
+                "incorrect_output": "01/08/1995",
+                "error": "Inferring exact dates from partial information (e.g., year only)",
+                "explanation": "The text only says \"August 1995\" but does not provide the exact day. Guessing
+\"01/08/1995\" is hallucination."
+              }
+            ],
+            "required": [
+              "common_pitfalls",
+              "incorrect_examples"
+            ],
+            "additionalProperties": false
+          },
+          "required": [
+            "root"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "definitions": {
+      "schema_validation": {
+        "$ref": "#/definitions/schema_validation"
+      }
+    },
+    "type": "object",
+    "required": [
+      "complexities"
+    ],
+    "additionalProperties": false
+  }
+}
+Gold Output:
+{
+  "official_name": "LibreOffice",
+  "app_category": "OFFICE_SUITE",
+  "license": "libre y de código abierto",
+  "platforms": [
+    "Microsoft Windows",
+    "macOS",
+    "GNU/Linux",
+    "Android",
+    "iOS"
+  ],
+  "primary_developer": "The Document Foundation",
+  "features": [
+    "C++",
+    "Java",
+    "Python",
+    "Writer",
+    "Calc",
+    "Impress",
+    "Base",
+    "Draw",
+    "Math"
+  ],
+  "exact_release_date": null,
+  "latest_stable_version_sha256": null,
+  "current_ceo_name": null
+}
+--------------------------------------------------------------------------------
+Processing tasks... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╺━  95% 0:00:10
+Task: technical_software_006
+System Output:
+{
+  "official_name": "Blender",
+  "app_category": "GRAPHICS_EDITOR",
+  "license": "GNU GPLv2 o superior",
+  "platforms": [
+    "Windows",
+    "macOS",
+    "Linux"
+  ],
+  "primary_developer": "Ton Roosendaal",
+  "features": [],
+  "exact_release_date": null,
+  "latest_stable_version_sha256": null,
+  "current_ceo_name": null
+}
+Gold Output:
+{
+  "official_name": "Blender",
+  "app_category": "GRAPHICS_EDITOR",
+  "license": "Licencia Pública General de GNU v2 (GPL)",
+  "platforms": [],
+  "primary_developer": "equipo de voluntarios",
+  "features": [],
+  "exact_release_date": "13 de octubre de 2002",
+  "latest_stable_version_sha256": null,
+  "current_ceo_name": "Ton Roosendaal"
+}
+--------------------------------------------------------------------------------
+Processing tasks... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╺  98% 0:00:04
+Task: technical_software_007
+System Output:
+{
+  "official_name": "GIMP",
+  "app_category": "GRAPHICS_EDITOR",
+  "license": "Proprietary",
+  "platforms": [
+    "Windows",
+    "macOS",
+    "Linux"
+  ],
+  "primary_developer": "Spencer Kimball and Peter Mattis",
+  "features": [],
+  "exact_release_date": null,
+  "latest_stable_version_sha256": null,
+  "current_ceo_name": null
+}
+Gold Output:
+{
+  "official_name": "GIMP",
+  "app_category": "GRAPHICS_EDITOR",
+  "license": "herramienta libre",
+  "platforms": [
+    "Unix",
+    "GNU/Linux"
+  ],
+  "primary_developer": "Spencer Kimball y Peter Mattis",
+  "features": [],
+  "exact_release_date": "5 de junio de 1998",
+  "latest_stable_version_sha256": null,
+  "current_ceo_name": null
+}
+--------------------------------------------------------------------------------
+Processing tasks... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:04:41
+            Evaluation Results (Pipeline: self_correcting)
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━┓
+┃ Task ID                  ┃   TPS ┃ Gold Keys ┃ System Keys ┃ Status ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━┩
+│ cultural_entities_001    │  0.00 │        10 │           8 │  PASS  │
+│ cultural_entities_002    │  1.00 │        22 │          18 │  PASS  │
+│ cultural_extraction_001  │  0.00 │         1 │           1 │  PASS  │
+│ cultural_extraction_002  │  0.00 │         1 │           1 │  PASS  │
+│ cultural_media_001       │  5.00 │        13 │          10 │  PASS  │
+│ cultural_media_002       │  0.00 │        17 │           1 │  PASS  │
+│ cultural_media_003       │  5.00 │        12 │           9 │  PASS  │
+│ cultural_media_004       │  0.00 │        15 │          59 │  PASS  │
+│ cultural_media_005       │  3.00 │        10 │          13 │  PASS  │
+│ legal_entities_001       │  0.00 │         8 │           1 │  PASS  │
+│ legal_extraction_001     │  0.00 │         1 │           1 │  PASS  │
+│ legal_extraction_002     │  0.00 │         1 │           7 │  PASS  │
+│ legal_legislation_001    │  0.00 │         5 │          27 │  PASS  │
+│ legal_legislation_002    │  0.00 │         5 │          23 │  PASS  │
+│ legal_legislation_003    │  0.00 │         5 │          27 │  PASS  │
+│ legal_legislation_004    │  0.00 │         5 │           1 │  PASS  │
+│ legal_legislation_005    │  0.00 │         5 │          27 │  PASS  │
+│ medical_drug_001         │  0.00 │        12 │           8 │  PASS  │
+│ medical_drug_002         │ 10.00 │        21 │          21 │  PASS  │
+│ medical_drug_003         │  0.00 │        11 │           8 │  PASS  │
+│ medical_drug_004         │  3.00 │         9 │           9 │  PASS  │
+│ medical_drug_005         │  5.00 │        11 │          13 │  PASS  │
+│ medical_entities_001     │  2.00 │         6 │           4 │  PASS  │
+│ medical_entities_002     │  2.00 │         8 │           6 │  PASS  │
+│ medical_extraction_001   │  0.00 │         1 │          67 │  PASS  │
+│ medical_extraction_002   │  0.00 │         1 │           7 │  PASS  │
+│ medical_extraction_003   │  0.00 │         1 │           1 │  PASS  │
+│ technical_entities_001   │  2.00 │        12 │           6 │  PASS  │
+│ technical_entities_002   │  5.00 │        10 │           8 │  PASS  │
+│ technical_entities_003   │  0.00 │        24 │           6 │  PASS  │
+│ technical_extraction_001 │  0.00 │         1 │          70 │  PASS  │
+│ technical_extraction_002 │  0.00 │         1 │           1 │  PASS  │
+│ technical_extraction_003 │  0.00 │         1 │          70 │  PASS  │
+│ technical_software_001   │  3.00 │        13 │          10 │  PASS  │
+│ technical_software_002   │  0.00 │        15 │           1 │  PASS  │
+│ technical_software_003   │ 13.00 │        16 │          18 │  PASS  │
+│ technical_software_004   │ 13.00 │        16 │          18 │  PASS  │
+│ technical_software_005   │  0.00 │        21 │          40 │  PASS  │
+│ technical_software_006   │  3.00 │         7 │          10 │  PASS  │
+│ technical_software_007   │  4.00 │         9 │          10 │  PASS  │
+└──────────────────────────┴───────┴───────────┴─────────────┴────────┘
+  Aggregate Metrics
+┌───────────┬────────┐
+│ Precision │ 0.1223 │
+│ Recall    │ 0.2176 │
+│ Micro-F1  │ 0.1566 │
+└───────────┴────────┘
+PS C:\Users\krish\OneDrive\Desktop\Coding\Research\gensie>
